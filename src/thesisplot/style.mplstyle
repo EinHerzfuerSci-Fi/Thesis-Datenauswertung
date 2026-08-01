@@ -1,0 +1,10 @@
+text.usetex: True
+text.latex.preamble: \usepackage{libertinus}
+font.family: serif
+
+axes.titlesize: 14
+axes.labelsize: 12
+font.size: 12
+legend.fontsize: 10
+xtick.labelsize: 10
+ytick.labelsize: 10
