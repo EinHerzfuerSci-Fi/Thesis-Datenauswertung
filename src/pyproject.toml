@@ -1,0 +1,18 @@
+[project]
+name = "thesisplot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["matplotlib"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# Paketverzeichnis relativ zu dieser Datei. Frueher stand hier ".", womit
+# hatchling das __init__.py als Wurzel-DATEI statt als Paket erkannte
+# (Pfadtiefe 1) und der Editable-Modus src/thesisplot selbst auf den
+# sys.path legte -- unter dem Namen "thesisplot" war dann nichts
+# importierbar. Jetzt liegt src/ auf dem Pfad und src/thesisplot/ ist das
+# Paket.
+packages = ["thesisplot"]

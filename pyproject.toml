@@ -1,16 +1,26 @@
 [project]
-name = "thesis-datenvisualisierung"
+name = "thesis-daten-auswertung"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "iapws>=1.5.5",
     "jupyter-ruff>=0.3.1",
     "jupyterlab>=4.6.1",
     "matplotlib>=3.11.0",
+    "nbconvert>=7.17.1",
     "pandas>=3.0.3",
+    "pandas-stubs~=3.0.3",
+    "pint>=0.25.3",
+    "pint-pandas>=0.8.0",
+    "plotly>=6.9.0",
     "ruff>=0.15.20",
     "scipy>=1.18.0",
+    "scipy-stubs~=1.18.0",
     "seaborn>=0.13.2",
+    "sympy>=1.14.0",
     "thesisplot",
+    "ty>=0.0.72",
+    "uncertainties>=3.2.3",
 ]
 
 [tool.ruff]
@@ -21,7 +31,41 @@ target-version = "py314"
 select = ["E", "F", "I", "S", "B", "RUF", "UP", "PTH", "C4", "TRY", "SIM", "PLR2004", "PLE", "PLW", "FA", "DTZ", "PERF", "FURB", "PIE", "ISC", "RET", "NPY", "PD"]
 ignore = ["E501"]
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "PLR2004"]
+# Muster gegen jedes tests/-Verzeichnis, nicht nur eines im Wurzelverzeichnis:
+# die Auslegungstests liegen neben ihrem Modul unter Auslegung/tests/.
+"**/tests/**" = ["S101", "PLR2004"]
+
+[tool.ruff.lint.isort]
+# Die Auslegungsmodule liegen neben ihren Arbeitsheften statt in einem
+# installierten Paket. Ohne diese Liste sortiert isort sie zu den
+# Drittanbietern und mischt sie unter numpy und scipy.
+known-first-party = [
+    "darstellung",
+    "einheiten",
+    "messkammer",
+    "optische_auslegung",
+    "signalbudget",
+    "thesisplot",
+    "wendelkanal",
+]
+
+[tool.pytest.ini_options]
+# Die Auslegungsmodule sind keine installierten Pakete, sondern liegen neben
+# ihren Arbeitsheften. pythonpath macht sie importierbar, ohne dass in jedem
+# Test ein sys.path-Eingriff stehen muss.
+pythonpath = ["Auslegung"]
+testpaths = ["Auslegung/tests"]
+
+[tool.uv.workspace]
+members = [
+    # Projektwurzel von thesisplot; das Paket selbst liegt darunter in
+    # src/thesisplot/. Dieselbe Aufteilung erwartet auch tool.ty.environment
+    # mit root = ["src"].
+    "src",
+]
+
+[tool.uv.sources]
+thesisplot = { workspace = true, editable = true }
 
 [tool.ty.environment]
 python-version = "3.14"
@@ -35,15 +79,7 @@ exclude = ["data", "models"]
 unresolved-import = "warn"
 possibly-missing-attribute = "warn"
 
-[tool.uv.workspace]
-members = [
-    "src/thesisplot",
-]
-
-[tool.uv.sources]
-thesisplot = { workspace = true, editable = true }
-
 [dependency-groups]
 dev = [
-    "ty>=0.0.72",
+    "pytest>=9.1.1",
 ]

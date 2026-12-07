@@ -1,0 +1,2103 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{Messkammer}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \hypertarget{auslegung-der-messkammer}{%
+\section{Auslegung der Messkammer}\label{auslegung-der-messkammer}}
+
+\begin{quote}
+Da es sich hierbei eher um Berechnungen als Software handelt, wird
+Deutsch für die Beschreibungen verwendet.
+\end{quote}
+
+Dieses Arbeitsheft legt die Optik der Messkammer aus. Es beantwortet
+zwei Fragen:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Blenden zu gegebener Geometrie} --- welche Blendendurchmesser
+  und welcher Abstand stellen den geforderten Öffnungswinkel ein, bei
+  vorgegebenem Mindestdurchmesser und Bauraum?
+\item
+  \textbf{Geometrievorschläge} --- welche Bohrungs- und
+  Strahldurchmesser sind überhaupt zulässig, wenn alle drei Messmodi
+  dieselbe Kammer teilen?
+\end{enumerate}
+
+    \hypertarget{vorgehen}{%
+\subsection{Vorgehen}\label{vorgehen}}
+
+Die Rechnung selbst steht in \textbf{\texttt{optische\_auslegung.py}}
+und \textbf{\texttt{messkammer.py}} neben diesem Arbeitsheft, das
+Signalbudget in \textbf{\texttt{signalbudget.py}}, die Darstellung in
+\textbf{\texttt{darstellung.py}}. Hier stehen nur Parameter, Prüfungen
+und Abbildungen.
+
+Der Schnitt hat zwei Gründe: die Rechnung wird testbar
+(\texttt{Auslegung/tests/}, 161 Prüfungen), und der Fließtext der Arbeit
+kann auf eine stabile Stelle verweisen statt auf eine Zellennummer.
+Durch \texttt{autoreload} wirken Änderungen an den Modulen sofort, ohne
+Kernel-Neustart.
+
+Alle Module teilen sich \textbf{eine} pint-Registry aus
+\texttt{einheiten.py}. Quantities aus zwei Registries lassen sich nicht
+miteinander verrechnen --- deshalb legt kein Modul mehr eine eigene an.
+
+    \hypertarget{vorbereitungen}{%
+\subsection{Vorbereitungen}\label{vorbereitungen}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{97}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{\PYZpc{}}\PY{k}{load\PYZus{}ext} autoreload
+\PY{o}{\PYZpc{}}\PY{k}{autoreload} 2
+
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{pathlib}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{Path}
+
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{plt}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{numpy}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{np}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pandas}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{pd}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pint\PYZus{}pandas}  \PY{c+c1}{\PYZsh{} noqa: F401 \PYZhy{}\PYZhy{} registriert den \PYZdq{}pint[...]\PYZdq{}\PYZhy{}dtype fuer pandas}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{IPython}\PY{n+nn}{.}\PY{n+nn}{display}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{display}
+
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{einheiten}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{darstellung}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{figur\PYZus{}groesse}\PY{p}{,} \PY{n}{nach\PYZus{}latex}\PY{p}{,} \PY{n}{plot\PYZus{}feld}\PY{p}{,} \PY{n}{stil\PYZus{}anwenden}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{einheiten}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{Q\PYZus{}}\PY{p}{,} \PY{n}{Quantity}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{messkammer}\PY{+w}{ }\PY{k+kn}{import} \PY{p}{(}
+    \PY{n}{Kammer}\PY{p}{,}
+    \PY{n}{Modus}\PY{p}{,}
+    \PY{n}{Port}\PY{p}{,}
+    \PY{n}{auslegungsfeld\PYZus{}kammer}\PY{p}{,}
+    \PY{n}{detektorpfad}\PY{p}{,}
+    \PY{n}{fenster\PYZus{}versatz}\PY{p}{,}
+    \PY{n}{kreisblende}\PY{p}{,}
+    \PY{n}{pfad}\PY{p}{,}
+    \PY{n}{schlitz\PYZus{}auslegen}\PY{p}{,}
+    \PY{n}{strahl\PYZus{}abschluss}\PY{p}{,}
+    \PY{n}{ueberlapp\PYZus{}kegel\PYZus{}strahl}\PY{p}{,}
+\PY{p}{)}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{optische\PYZus{}auslegung}\PY{+w}{ }\PY{k+kn}{import} \PY{p}{(}
+    \PY{n}{D\PYZus{}PINHOLE\PYZus{}TCS3448}\PY{p}{,}
+    \PY{n}{FASENWINKEL\PYZus{}SENKER}\PY{p}{,}
+    \PY{n}{N\PYZus{}PMMA}\PY{p}{,}
+    \PY{n}{NORM\PYZus{}ACHSWINKEL\PYZus{}TOLERANZ}\PY{p}{,}
+    \PY{n}{NORM\PYZus{}FENSTER\PYZus{}NEPHELOMETRIE}\PY{p}{,}
+    \PY{n}{NORM\PYZus{}KONVERGENZ\PYZus{}MAX}\PY{p}{,}
+    \PY{n}{SPIEL\PYZus{}ZWISCHENBLENDE}\PY{p}{,}
+    \PY{n}{THETA\PYZus{}HCA}\PY{p}{,}
+    \PY{n}{achswinkel\PYZus{}abweichung}\PY{p}{,}
+    \PY{n}{blenden\PYZus{}feld}\PY{p}{,}
+    \PY{n}{blendenpaar}\PY{p}{,}
+    \PY{n}{blendenzahl\PYZus{}rohr}\PY{p}{,}
+    \PY{n}{gate\PYZus{}blenden}\PY{p}{,}
+    \PY{n}{kollimator}\PY{p}{,}
+    \PY{n}{kreis\PYZus{}flaeche\PYZus{}d}\PY{p}{,}
+    \PY{n}{lochblendenstapel}\PY{p}{,}
+    \PY{n}{umlenkspiegel}\PY{p}{,}
+    \PY{n}{versatz\PYZus{}zulaessig}\PY{p}{,}
+\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} pint\PYZhy{}pandas greift sonst auf eine eigene Anwendungsregistry zurueck und}
+\PY{c+c1}{\PYZsh{} jede Rechnung zwischen DataFrame\PYZhy{}Spalten und Modul\PYZhy{}Quantities scheitert.}
+\PY{n}{einheiten}\PY{o}{.}\PY{n}{als\PYZus{}anwendungsregistry}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Gemeinsamer Plotstil aus thesisplot (Workspace\PYZhy{}Mitglied, Wurzel src).}
+\PY{c+c1}{\PYZsh{} Der Stil setzt text.usetex \PYZhy{}\PYZhy{} das Zeichnen ruft also LaTeX auf. Ist}
+\PY{c+c1}{\PYZsh{} das Paket nicht installiert, wird ohne Stil gezeichnet; die Rechnung}
+\PY{c+c1}{\PYZsh{} haengt nicht daran.}
+\PY{k}{if} \PY{o+ow}{not} \PY{n}{stil\PYZus{}anwenden}\PY{p}{(}\PY{p}{)}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Hinweis: thesisplot nicht importierbar, Standardstil aktiv.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{AUSGABE} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{cwd}\PY{p}{(}\PY{p}{)} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{abbildungen}\PY{l+s+s2}{\PYZdq{}}
+\PY{n}{AUSGABE}\PY{o}{.}\PY{n}{mkdir}\PY{p}{(}\PY{n}{exist\PYZus{}ok}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+\PY{n}{TABELLEN} \PY{o}{=} \PY{n}{Path}\PY{o}{.}\PY{n}{cwd}\PY{p}{(}\PY{p}{)} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tabellen}\PY{l+s+s2}{\PYZdq{}}
+\PY{n}{TABELLEN}\PY{o}{.}\PY{n}{mkdir}\PY{p}{(}\PY{n}{exist\PYZus{}ok}\PY{o}{=}\PY{k+kc}{True}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+The autoreload extension is already loaded. To reload it, use:
+  \%reload\_ext autoreload
+    \end{Verbatim}
+
+    \hypertarget{anforderungen}{%
+\subsection{Anforderungen}\label{anforderungen}}
+
+Maßgeblich ist \textbf{ISO 7027-1:2016, Abschnitt 5.3.1.1} für die
+Nephelometrie. Die vier Vorgaben unterscheiden sich in ihrer
+Verbindlichkeit, und das bestimmt die Reihenfolge der Auslegung:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Anforderung
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verb
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+a) & Bandbreite der Quelle (FWHM) innerhalb 830--890 nm &
+\textbf{shall} \\
+b) & keine Divergenz, Konvergenz ≤ 1,5° & \textbf{shall} \\
+c) & Messwinkel θ = 90° ± 2,5° & \textbf{shall} \\
+d) & Öffnungswinkel Ω\_θ zwischen 20° und 30° \textbf{im Wasser} &
+\emph{should} \\
+\end{longtable}
+
+Ω\_θ ist nach CIE-Vokabular der ebene Öffnungswinkel des Kegels, also
+ein \textbf{Vollwinkel}; die Blenden stehen dagegen in Luft. Beide
+Wechsel --- halb zu voll und Luft zu Wasser --- passieren ausschließlich
+in \texttt{optische\_auslegung.norm\_pruefung()}.
+
+Welcher Winkel der trapezähnlichen Winkelantwort Ω\_θ ist, lässt die
+Norm offen. Diese Auslegung nimmt den \textbf{Halbwertswinkel}:
+optikübliche Lesart, liegt zwischen Plateaugrenze θ₀ und Nullstelle
+θ\_max und reagiert anders als die beiden auf \emph{beide}
+Blendendurchmesser. θ₀ und θ\_max werden mitgeführt.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{98}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Die vier Vorgaben aus ISO 7027\PYZhy{}1:2016, 5.3.1.1. Die Verbindlichkeit}
+\PY{c+c1}{\PYZsh{} entscheidet ueber die Reihenfolge der Auslegung: \PYZdq{}shall\PYZdq{} bindet,}
+\PY{c+c1}{\PYZsh{} \PYZdq{}should\PYZdq{} ist eine Empfehlung.}
+\PY{n}{NORMVORGABEN} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{a)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bandbreite der Quelle (FWHM)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{830 bis 890 nm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{shall}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{b)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Konvergenz der Quelle}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{hoechstens }\PY{l+s+si}{\PYZob{}}\PY{n}{NORM\PYZus{}KONVERGENZ\PYZus{}MAX}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{shall}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{c)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Messwinkel theta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{90 deg +/\PYZhy{} }\PY{l+s+si}{\PYZob{}}\PY{n}{NORM\PYZus{}ACHSWINKEL\PYZus{}TOLERANZ}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{shall}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Oeffnungswinkel Omega\PYZus{}theta im Wasser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{NORM\PYZus{}FENSTER\PYZus{}NEPHELOMETRIE}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ bis }\PY{l+s+s2}{\PYZdq{}}
+         \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{NORM\PYZus{}FENSTER\PYZus{}NEPHELOMETRIE}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{should}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{]}\PY{p}{,}
+    \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Punkt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Anforderung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Verbindlichkeit}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Punkt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Keine Normvorgabe, sondern Bauteileigenschaft \PYZhy{}\PYZhy{} steht deshalb getrennt.}
+\PY{n}{HARDWARE} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Sensorkegel TCS3448}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{THETA\PYZus{}HCA}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ODG AN001094, 1.3.1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{eingebaute Apertur}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{D\PYZus{}PINHOLE\PYZus{}TCS3448}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ODG AN001094, Tab. 1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{]}\PY{p}{,}
+    \PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Groesse}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Quelle}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Groesse}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{display}\PY{p}{(}\PY{n}{NORMVORGABEN}\PY{p}{,} \PY{n}{HARDWARE}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                 Anforderung                   Wert  \textbackslash{}
+Punkt                                                                 
+a)              Bandbreite der Quelle (FWHM)         830 bis 890 nm   
+b)                     Konvergenz der Quelle     hoechstens 1.5 deg   
+c)                          Messwinkel theta     90 deg +/- 2.5 deg   
+d)     Oeffnungswinkel Omega\_theta im Wasser  20.0 deg bis 30.0 deg   
+
+      Verbindlichkeit  
+Punkt                  
+a)              shall  
+b)              shall  
+c)              shall  
+d)             should  
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                         Wert                Quelle
+Groesse                                            
+Sensorkegel TCS3448  40.0 deg   ODG AN001094, 1.3.1
+eingebaute Apertur     0.9 mm  ODG AN001094, Tab. 1
+    \end{Verbatim}
+
+    
+    \hypertarget{die-kammer}{%
+\subsection{Die Kammer}\label{die-kammer}}
+
+Quaderblock mit drei optischen Ports. Aus Sicht des Detektors liegt ein
+Port gegenüber (0°) und einer quer dazu (90°):
+
+\begin{verbatim}
+                  Port C: NIR 860 nm + blau
+                          |
+                          v
+    Port B          +-----------+
+    weisse LED  --> |     x     | --> Port A: TCS3448
+    (0 Grad)        +-----------+          (Detektor)
+                          |
+                   Wand: geschwärzt
+\end{verbatim}
+
+Die Außenmaße liegen fest; frei sind Bohrungsdurchmesser, Lage der
+Achsen und der Blendenstapel hinter jedem Fenster. Gegenüber Port C
+sitzt keine Lichtfalle, sondern eine geschwärzte Wand: der
+Anregungsstrahl endet auf ihr.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{99}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} =====================================================================}
+\PY{c+c1}{\PYZsh{} ACHTUNG: teils PLATZHALTERMASSE}
+\PY{c+c1}{\PYZsh{} Gemessen sind ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE und T\PYZus{}FENSTER. Alles darunter haengt}
+\PY{c+c1}{\PYZsh{} an diesen Zahlen \PYZhy{}\PYZhy{} solange sie Platzhalter sind, sind es die}
+\PY{c+c1}{\PYZsh{} Ergebnisse auch.}
+\PY{c+c1}{\PYZsh{} =====================================================================}
+
+\PY{c+c1}{\PYZsh{} Die im TCS3448 eingebaute Apertur, 0.9 mm (Optical Design Guide}
+\PY{c+c1}{\PYZsh{} AN001094 v1\PYZhy{}00, Tab. 1). Sie IST die detektorseitige Blende des}
+\PY{c+c1}{\PYZsh{} Strahlengangs \PYZhy{}\PYZhy{} nicht waehlbar, und eine zusaetzliche davor kann nur}
+\PY{c+c1}{\PYZsh{} enger wirken. Damit liegt die erreichbare Etendue des Detektionspfades}
+\PY{c+c1}{\PYZsh{} fest, unabhaengig von jeder Kammergeometrie.}
+\PY{n}{D\PYZus{}PINHOLE} \PY{o}{=} \PY{n}{D\PYZus{}PINHOLE\PYZus{}TCS3448}
+
+\PY{c+c1}{\PYZsh{} Gemessen: von der Kammermitte bis zur LUFTSEITE der PMMA\PYZhy{}Scheibe,}
+\PY{c+c1}{\PYZsh{} an jedem Port gleich. Daraus folgen die Innenmasse \PYZhy{}\PYZhy{} nicht umgekehrt.}
+\PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{16.8}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{T\PYZus{}FENSTER} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}       \PY{c+c1}{\PYZsh{} PMMA, Toleranz +/\PYZhy{} 0.2 mm (siehe unten)}
+\PY{n}{WEG\PYZus{}WASSER} \PY{o}{=} \PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE} \PY{o}{\PYZhy{}} \PY{n}{T\PYZus{}FENSTER}
+
+\PY{c+c1}{\PYZsh{} Gegenueber Port C sitzt keine Lichtfalle, sondern eine geschwaerzte}
+\PY{c+c1}{\PYZsh{} Wand. Es gibt also keine Oeffnung, in die der Strahl passen muss \PYZhy{}\PYZhy{}}
+\PY{c+c1}{\PYZsh{} er darf nur Boden und Decke nicht streifen (strahl\PYZus{}abschluss).}
+\PY{n}{D\PYZus{}MIN} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}           \PY{c+c1}{\PYZsh{} kleinster fertigbarer Blendendurchmesser;}
+                                \PY{c+c1}{\PYZsh{} gilt nur fuer die kammerseitige Blende,}
+                                \PY{c+c1}{\PYZsh{} das Pinhole ist Bauteileigenschaft}
+\PY{n}{RASTER} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{0.1}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}          \PY{c+c1}{\PYZsh{} Fertigungsraster der Durchmesser}
+
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{\PYZus{}port}\PY{p}{(}\PY{n}{name}\PY{p}{:} \PY{n+nb}{str}\PY{p}{,} \PY{n}{bohrung\PYZus{}mm}\PY{p}{:} \PY{n+nb}{float}\PY{p}{,} \PY{n}{bautiefe\PYZus{}mm}\PY{p}{:} \PY{n+nb}{float}\PY{p}{,}
+          \PY{n}{versatz\PYZus{}mm}\PY{p}{:} \PY{n+nb}{float} \PY{o}{=} \PY{l+m+mf}{0.0}\PY{p}{,}
+          \PY{n}{d\PYZus{}pinhole}\PY{p}{:} \PY{n}{Quantity} \PY{o}{|} \PY{k+kc}{None} \PY{o}{=} \PY{k+kc}{None}\PY{p}{)} \PY{o}{\PYZhy{}}\PY{o}{\PYZgt{}} \PY{n}{Port}\PY{p}{:}
+    \PY{k}{return} \PY{n}{Port}\PY{p}{(}
+        \PY{n}{name}\PY{o}{=}\PY{n}{name}\PY{p}{,}
+        \PY{n}{achse}\PY{o}{=}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{)}\PY{p}{,}
+        \PY{n}{bohrung\PYZus{}d}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{bohrung\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{n}{bautiefe}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{bautiefe\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{n}{t\PYZus{}fenster}\PY{o}{=}\PY{n}{T\PYZus{}FENSTER}\PY{p}{,}
+        \PY{n}{versatz}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{versatz\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{n}{d\PYZus{}pinhole}\PY{o}{=}\PY{n}{d\PYZus{}pinhole}\PY{p}{,}
+    \PY{p}{)}
+
+
+\PY{n}{KAMMER} \PY{o}{=} \PY{n}{Kammer}\PY{p}{(}
+    \PY{c+c1}{\PYZsh{} Innenmasse folgen aus der Messung: die Mitte ist von jeder Scheibe}
+    \PY{c+c1}{\PYZsh{} gleich weit entfernt, also ist das Innenmass zweimal der Wasserweg.}
+    \PY{n}{breite}\PY{o}{=}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{WEG\PYZus{}WASSER}\PY{p}{,}      \PY{c+c1}{\PYZsh{} entlang der Detektorachse, Port A nach B}
+    \PY{n}{tiefe}\PY{o}{=}\PY{l+m+mi}{2} \PY{o}{*} \PY{n}{WEG\PYZus{}WASSER}\PY{p}{,}       \PY{c+c1}{\PYZsh{} entlang der Quellenachse, Port C zur Wand}
+    \PY{n}{hoehe}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{15.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{n}{n\PYZus{}fenster}\PY{o}{=}\PY{n}{N\PYZus{}PMMA}\PY{p}{,}           \PY{c+c1}{\PYZsh{} Acrylglas, nicht Kalk\PYZhy{}Natron\PYZhy{}Glas}
+    \PY{n}{ports}\PY{o}{=}\PY{p}{\PYZob{}}
+        \PY{c+c1}{\PYZsh{} bautiefe = verfuegbare Luftstrecke zwischen Bauteil und Scheiben\PYZhy{}}
+        \PY{c+c1}{\PYZsh{} aussenseite. 80 mm sind die praktische Obergrenze; die Auslegung}
+        \PY{c+c1}{\PYZsh{} schoepft davon nur aus, was sie braucht.}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{\PYZus{}port}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A Detektor TCS3448}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bohrung\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{11.0}\PY{p}{,} \PY{n}{bautiefe\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{80.0}\PY{p}{,}
+                   \PY{n}{d\PYZus{}pinhole}\PY{o}{=}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{B}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{\PYZus{}port}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{B weisse LED}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bohrung\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{11.0}\PY{p}{,} \PY{n}{bautiefe\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{80.0}\PY{p}{)}\PY{p}{,}
+        \PY{c+c1}{\PYZsh{} Die NIR\PYZhy{}LED sitzt auf der Achse (sie ist die normrelevante), die}
+        \PY{c+c1}{\PYZsh{} blaue daneben. Warum, steht weiter unten bei der Achswinkelpruefung.}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{\PYZus{}port}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C NIR 860 nm und blau}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bohrung\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{11.0}\PY{p}{,} \PY{n}{bautiefe\PYZus{}mm}\PY{o}{=}\PY{l+m+mf}{80.0}\PY{p}{)}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n}{KAMMERMASSE} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Mitte \PYZhy{}\PYZgt{} Luftseite Scheibe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{davon Scheibe (PMMA)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{T\PYZus{}FENSTER}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{davon Wasser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{WEG\PYZus{}WASSER}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenmass Breite}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{breite}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenmass Tiefe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{tiefe}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenmass Hoehe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{hoehe}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenvolumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{volumen}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fensterversatz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{fenster\PYZus{}versatz}\PY{p}{(}\PY{n}{T\PYZus{}FENSTER}\PY{p}{,} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}fenster}\PY{p}{)}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{apply}\PY{p}{(}\PY{k}{lambda} \PY{n}{q}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{q}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{PORTE} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Port}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Belegung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{port}\PY{o}{.}\PY{n}{name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bohrung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{port}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bautiefe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{port}\PY{o}{.}\PY{n}{bautiefe}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Weg im Wasser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{weg}\PY{p}{(}\PY{n}{name}\PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{c+c1}{\PYZsh{} np.nan statt None: pint\PYZhy{}Spalten brauchen einen Zahlentyp,}
+            \PY{c+c1}{\PYZsh{} sonst faellt die ganze Spalte auf object zurueck.}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pinhole}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}
+                \PY{n}{np}\PY{o}{.}\PY{n}{nan} \PY{k}{if} \PY{n}{port}\PY{o}{.}\PY{n}{d\PYZus{}pinhole} \PY{o+ow}{is} \PY{k+kc}{None} \PY{k}{else} \PY{n}{port}\PY{o}{.}\PY{n}{d\PYZus{}pinhole}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{p}{)}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{name}\PY{p}{,} \PY{n}{port} \PY{o+ow}{in} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bohrung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bautiefe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Weg im Wasser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pinhole}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Port}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Wie stark schlaegt die Scheibentoleranz durch?}
+\PY{n}{TOLERANZ} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Scheibe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}\PY{n}{T\PYZus{}FENSTER} \PY{o}{+} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{dt}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wasserweg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}\PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE} \PY{o}{\PYZhy{}} \PY{n}{T\PYZus{}FENSTER} \PY{o}{\PYZhy{}} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{dt}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenmass}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+m+mi}{2} \PY{o}{*} \PY{p}{(}\PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE} \PY{o}{\PYZhy{}} \PY{n}{T\PYZus{}FENSTER} \PY{o}{\PYZhy{}} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{dt}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Volumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}
+                \PY{p}{(}\PY{l+m+mi}{2} \PY{o}{*} \PY{p}{(}\PY{n}{ABSTAND\PYZus{}MITTE\PYZus{}SCHEIBE} \PY{o}{\PYZhy{}} \PY{n}{T\PYZus{}FENSTER} \PY{o}{\PYZhy{}} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{dt}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{p}{)} \PY{o}{*}\PY{o}{*} \PY{l+m+mi}{2}
+                \PY{o}{*} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{hoehe}
+            \PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mL}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{dt} \PY{o+ow}{in} \PY{p}{(}\PY{o}{\PYZhy{}}\PY{l+m+mf}{0.2}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.2}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Scheibe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wasserweg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Innenmass}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Volumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mL]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Scheibe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{display}\PY{p}{(}\PY{n}{KAMMERMASSE}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{PORTE}\PY{p}{,} \PY{n}{TOLERANZ}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                Wert
+Mitte -> Luftseite Scheibe  16.80 mm
+davon Scheibe (PMMA)         3.00 mm
+davon Wasser                13.80 mm
+Innenmass Breite            27.60 mm
+Innenmass Tiefe             27.60 mm
+Innenmass Hoehe             15.00 mm
+Innenvolumen                11.43 ml
+Fensterversatz               0.99 mm
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                   Belegung  Bohrung  Bautiefe  Weg im Wasser  Pinhole
+Port                                                                  
+A        A Detektor TCS3448     11.0      80.0           13.8      0.9
+B              B weisse LED     11.0      80.0           13.8      NaN
+C     C NIR 860 nm und blau     11.0      80.0           13.8      NaN
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+         Wasserweg  Innenmass  Volumen
+Scheibe                               
+2.8           14.0       28.0    11.76
+3.0           13.8       27.6  11.4264
+3.2           13.6       27.2  11.0976
+    \end{Verbatim}
+
+    
+    \hypertarget{die-drei-messmodi}{%
+\subsection{Die drei Messmodi}\label{die-drei-messmodi}}
+
+Sie teilen sich \textbf{einen} Blendenstapel vor dem Detektor. Der hat
+genau eine Winkelantwort, also können die Modi nicht einzeln optimiert
+werden --- ihre zulässigen Bereiche müssen sich schneiden.
+
+Nur die Trübungsmessung ist normgebunden. Für Fluoreszenz gibt es keine
+Winkelvorgabe, und ISO 5.4 (Ω₀ = 10--20°) gilt ausdrücklich für
+Turbidimetrie --- der 0°-Pfad dient hier aber Reflexion und Farbe, nicht
+der Trübung. Das Fenster bleibt deshalb 20--30°; der Preis ist
+Vorwärtsstreulicht im Weißlichtpfad, und das gehört als Annahme in den
+Bericht.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{100}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{MODI} \PY{o}{=} \PY{p}{[}
+    \PY{n}{Modus}\PY{p}{(}
+        \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Truebung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{n}{quelle}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{n}{lambda\PYZus{}}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{860}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{nm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{n}{soll\PYZus{}winkel}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{90}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{n}{fenster}\PY{o}{=}\PY{n}{NORM\PYZus{}FENSTER\PYZus{}NEPHELOMETRIE}\PY{p}{,}   \PY{c+c1}{\PYZsh{} einzige normgebundene Messung}
+        \PY{n}{norm\PYZus{}winkel}\PY{o}{=}\PY{k+kc}{True}\PY{p}{,}                      \PY{c+c1}{\PYZsh{} 90 +/\PYZhy{} 2.5 deg wird geprueft}
+    \PY{p}{)}\PY{p}{,}
+    \PY{n}{Modus}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fluoreszenz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{450}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{nm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{90}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+    \PY{n}{Modus}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reflexion und Farbe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{B}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{550}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{nm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+\PY{p}{]}
+
+\PY{n}{MODI\PYZus{}UEBERSICHT} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Modus}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{m}\PY{o}{.}\PY{n}{name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Quelle}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Port }\PY{l+s+si}{\PYZob{}}\PY{n}{m}\PY{o}{.}\PY{n}{quelle}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wellenlaenge}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{m}\PY{o}{.}\PY{n}{lambda\PYZus{}}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Streuwinkel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{m}\PY{o}{.}\PY{n}{soll\PYZus{}winkel}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Winkelvorgabe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}
+                \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{m}\PY{o}{.}\PY{n}{fenster}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ bis }\PY{l+s+si}{\PYZob{}}\PY{n}{m}\PY{o}{.}\PY{n}{fenster}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}} \PY{k}{if} \PY{n}{m}\PY{o}{.}\PY{n}{fenster} \PY{k}{else} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{keine}\PY{l+s+s2}{\PYZdq{}}
+            \PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achswinkel geprueft}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{m}\PY{o}{.}\PY{n}{norm\PYZus{}winkel}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{m} \PY{o+ow}{in} \PY{n}{MODI}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Modus}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{MODI\PYZus{}UEBERSICHT}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{100}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                     Quelle   Wellenlaenge Streuwinkel          Winkelvorgabe  \textbackslash{}
+Modus
+Truebung             Port C  860 nanometer   90 degree  20.0 deg bis 30.0 deg
+Fluoreszenz          Port C  450 nanometer   90 degree                  keine
+Reflexion und Farbe  Port B  550 nanometer    0 degree                  keine
+
+                     Achswinkel geprueft
+Modus
+Truebung                            True
+Fluoreszenz                        False
+Reflexion und Farbe                False
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{gate-1-mindestdurchmesser-gegen-bauraum}{%
+\subsection{Gate 1: Mindestdurchmesser gegen
+Bauraum}\label{gate-1-mindestdurchmesser-gegen-bauraum}}
+
+Vor jeder Optimierung. Reißt dieses Gate, rettet keine Durchmesserwahl
+die Geometrie mehr.
+
+Die Winkelantwort hängt nur von den Verhältnissen \texttt{d/L} ab. Zu
+jedem Blendenpaar gibt es deshalb genau einen Abstand, und der wächst
+linear mit den Durchmessern --- der kleinste zulässige Abstand gehört
+also zum kleinsten zulässigen Paar \texttt{d1\ =\ d2\ =\ d\_min}.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{101}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{OMEGA\PYZus{}SOLL} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{25.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}   \PY{c+c1}{\PYZsh{} Auslegungspunkt, siehe Feld weiter unten}
+
+\PY{n}{l\PYZus{}max} \PY{o}{=} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bautiefe}   \PY{c+c1}{\PYZsh{} reine Luftstrecke zwischen Sensor und Scheibe}
+\PY{n}{gate} \PY{o}{=} \PY{n}{gate\PYZus{}blenden}\PY{p}{(}\PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{D\PYZus{}MIN}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{p}{,} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}\PY{p}{)}
+
+\PY{n}{GATE} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}fwhm in Luft}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate}\PY{o}{.}\PY{n}{theta\PYZus{}fwhm\PYZus{}luft}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}min bei d = d\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate}\PY{o}{.}\PY{n}{l\PYZus{}min}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gleiche Blenden bei vollem Bauraum}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate}\PY{o}{.}\PY{n}{d\PYZus{}bei\PYZus{}l\PYZus{}max}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max bei gleichen Blenden}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate}\PY{o}{.}\PY{n}{theta\PYZus{}max\PYZus{}luft}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Sensorkegel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{THETA\PYZus{}HCA}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{apply}\PY{p}{(}\PY{k}{lambda} \PY{n}{q}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{q}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Wie weit traegt der Mindestdurchmesser?}
+\PY{n}{GATE\PYZus{}UEBER\PYZus{}D\PYZus{}MIN} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d\PYZus{}mm}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate\PYZus{}blenden}\PY{p}{(}
+                \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{d\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{p}{,} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}
+            \PY{p}{)}\PY{o}{.}\PY{n}{l\PYZus{}min}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{machbar}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{gate\PYZus{}blenden}\PY{p}{(}
+                \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{d\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{p}{,} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}
+            \PY{p}{)}\PY{o}{.}\PY{n}{machbar}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{d\PYZus{}mm} \PY{o+ow}{in} \PY{p}{(}\PY{l+m+mf}{0.5}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{1.5}\PY{p}{,} \PY{l+m+mf}{2.0}\PY{p}{,}\PY{l+m+mf}{2.5}\PY{p}{,}\PY{l+m+mf}{2.7}\PY{p}{,} \PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{3.5}\PY{p}{,} \PY{l+m+mf}{4.0}\PY{p}{,} \PY{l+m+mf}{4.5}\PY{p}{,} \PY{l+m+mf}{5.0}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{gate}\PY{o}{.}\PY{n}{befund}\PY{p}{)}
+\PY{n}{display}\PY{p}{(}\PY{n}{GATE}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{GATE\PYZus{}UEBER\PYZus{}D\PYZus{}MIN}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Machbar: L zwischen 1.34 und 80.00 mm, gleiche Blenden dabei zwischen 1.00 und
+59.67 mm.
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                         Wert
+theta\_fwhm in Luft                  16.77 deg
+L\_min bei d = d\_min                   1.34 mm
+gleiche Blenden bei vollem Bauraum   59.67 mm
+theta\_max bei gleichen Blenden      36.72 deg
+Sensorkegel                         40.00 deg
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+          L\_min  machbar
+d\_min                   
+0.5    0.670321     True
+1.0    1.340642     True
+1.5    2.010963     True
+2.0    2.681285     True
+2.5    3.351606     True
+2.7    3.619734     True
+3.0    4.021927     True
+3.5    4.692248     True
+4.0    5.362569     True
+4.5     6.03289     True
+5.0    6.703212     True
+    \end{Verbatim}
+
+    
+    \hypertarget{gate-2-kollimation-der-quelle}{%
+\subsection{Gate 2: Kollimation der
+Quelle}\label{gate-2-kollimation-der-quelle}}
+
+ISO 5.3.1.1 b) ist ein \textbf{shall} und die teuerste Anforderung der
+ganzen Auslegung. Mit einem reinen Blendenstapel wächst die nötige Länge
+linear mit dem Strahldurchmesser und mit dem Kehrwert des Restwinkels
+--- und 1,5° ist sehr klein.
+
+Diese Rechnung legt keine Linse aus. Sie liefert die Zahl, an der die
+Entscheidung zwischen Blende und Linse hängt.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{102}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{bautiefe\PYZus{}c} \PY{o}{=} \PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bautiefe}
+
+\PY{n}{KOLLIMATOR} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d\PYZus{}mm}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L noetig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{kollimator}\PY{p}{(}
+                \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{d\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{o}{=}\PY{n}{bautiefe\PYZus{}c}
+            \PY{p}{)}\PY{o}{.}\PY{n}{l\PYZus{}noetig}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Anteil LED}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{kollimator}\PY{p}{(}
+                \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{d\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{o}{=}\PY{n}{bautiefe\PYZus{}c}\PY{p}{,} \PY{n}{theta\PYZus{}led}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{60.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{p}{)}\PY{o}{.}\PY{n}{anteil\PYZus{}led}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{passt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{kollimator}\PY{p}{(}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{d\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{o}{=}\PY{n}{bautiefe\PYZus{}c}\PY{p}{)}\PY{o}{.}\PY{n}{machbar}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{d\PYZus{}mm} \PY{o+ow}{in} \PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{2.0}\PY{p}{,} \PY{l+m+mf}{2.5}\PY{p}{,}\PY{l+m+mf}{2.6}\PY{p}{,}\PY{l+m+mf}{2.7}\PY{p}{,} \PY{l+m+mf}{2.8}\PY{p}{,} \PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{4.0}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L noetig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d\PYZus{}Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Verfuegbare Bautiefe an Port C: }\PY{l+s+si}{\PYZob{}}\PY{n}{bautiefe\PYZus{}c}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{kollimator}\PY{p}{(}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{o}{=}\PY{n}{bautiefe\PYZus{}c}\PY{p}{)}\PY{o}{.}\PY{n}{befund}\PY{p}{)}
+\PY{n}{KOLLIMATOR}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Verfuegbare Bautiefe an Port C: 80.0 mm
+Bauraum reicht nicht: ein 3.0-mm-Strahl mit 1.5 deg Restaufweitung braucht 86 mm
+Blendenstrecke, verfuegbar sind 80 mm. Auswege: duennerer Strahl (L faellt
+linear mit d) oder eine Kollimationslinse.
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{102}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+            L noetig  Anteil LED  passt
+d\_Strahl
+1.0        28.640875    0.000305   True
+2.0         57.28175    0.000305   True
+2.5        71.602187    0.000305   True
+2.6        74.466275    0.000305   True
+2.7        77.330362    0.000305   True
+2.8         80.19445    0.000305  False
+3.0        85.922625    0.000305  False
+4.0       114.563499    0.000305  False
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{lochblendenstapel-und-umlenkspiegel}{%
+\subsubsection{Lochblendenstapel und
+Umlenkspiegel}\label{lochblendenstapel-und-umlenkspiegel}}
+
+Die Tabelle oben liefert die Länge. Gebaut wird der Stapel als Rohr mit
+dünnen Lochblenden: die beiden äußeren --- Eintrittsblende vor der LED,
+Austrittsblende am Fenster --- haben den Strahldurchmesser und legen den
+Strahl fest. Die Zwischenblenden sind um das Spiel weiter; sie
+beschneiden das Nutzbündel nicht, halten aber das Licht zurück, das die
+LED an die Rohrwand wirft. Eine durchgehende enge Bohrung wäre
+schlechter, weil auch eine schwarze Wand unter streifendem Einfall stark
+reflektiert.
+
+Stellgrößen sind die \textbf{Länge} und die \textbf{Anzahl der Blenden}
+(einschließlich der beiden äußeren). \texttt{lochblendenstapel} prüft,
+ob die Austrittsblende eine direkt beleuchtete Wandstelle sieht;
+\texttt{umlenkspiegel} rechnet für einen 45°-Spiegel zwischen den
+Blenden, wie genau er sitzen muss. \texttt{Z\_SPIEGEL\ =\ None} rechnet
+den geraden Stapel.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{103}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} =====================================================================}
+\PY{c+c1}{\PYZsh{} Stellgroessen des Lochblendenstapels an Port C}
+\PY{c+c1}{\PYZsh{} =====================================================================}
+\PY{c+c1}{\PYZsh{} Wahl von 2.5 wegen Fertigungstoleranzen}
+\PY{n}{D\PYZus{}STRAHL\PYZus{}C} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{2.5}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}                  \PY{c+c1}{\PYZsh{} wie D\PYZus{}STRAHL weiter unten}
+\PY{n}{L\PYZus{}STAPEL} \PY{o}{=} \PY{n}{kollimator}\PY{p}{(}\PY{n}{D\PYZus{}STRAHL\PYZus{}C}\PY{p}{)}\PY{o}{.}\PY{n}{l\PYZus{}noetig}  \PY{c+c1}{\PYZsh{} oder fest, z. B. Q\PYZus{}(72.0, \PYZdq{}mm\PYZdq{})}
+\PY{n}{N\PYZus{}BLENDEN} \PY{o}{=} \PY{l+m+mi}{6}                               \PY{c+c1}{\PYZsh{} inkl. Eintritts\PYZhy{} und Austrittsblende}
+\PY{n}{D\PYZus{}ROHR} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}                                  \PY{c+c1}{\PYZsh{} Rohr\PYZhy{}Innendurchmesser}
+\PY{n}{SPIEL} \PY{o}{=} \PY{n}{SPIEL\PYZus{}ZWISCHENBLENDE}                \PY{c+c1}{\PYZsh{} radiales Spiel der Zwischenblenden}
+\PY{n}{T\PYZus{}STEG} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}                      \PY{c+c1}{\PYZsh{} zylindrischer Lochsteg;}
+\PY{n}{FASENWINKEL} \PY{o}{=} \PY{n}{FASENWINKEL\PYZus{}SENKER}            \PY{c+c1}{\PYZsh{} Halbwinkel der Fase, 90\PYZhy{}Grad\PYZhy{}Senker = 45 deg}
+\PY{n}{Z\PYZus{}SPIEGEL} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{20.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}                  \PY{c+c1}{\PYZsh{} Spiegel ab Austrittsblende; None = gerade}
+\PY{n}{KANTE\PYZus{}SPIEGEL} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{10.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}              \PY{c+c1}{\PYZsh{} quadratischer Spiegel}
+
+\PY{n}{STAPEL} \PY{o}{=} \PY{n}{lochblendenstapel}\PY{p}{(}
+    \PY{n}{L\PYZus{}STAPEL}\PY{p}{,} \PY{n}{N\PYZus{}BLENDEN}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL\PYZus{}C}\PY{p}{,} \PY{n}{D\PYZus{}ROHR}\PY{p}{,} \PY{n}{spiel}\PY{o}{=}\PY{n}{SPIEL}\PY{p}{,}
+    \PY{n}{t\PYZus{}steg}\PY{o}{=}\PY{n}{T\PYZus{}STEG}\PY{p}{,} \PY{n}{fasenwinkel}\PY{o}{=}\PY{n}{FASENWINKEL}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n}{BLENDEN\PYZus{}C} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}
+            \PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Austrittsblende (Fenster)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+            \PY{o}{+} \PY{p}{[}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Zwischenblende }\PY{l+s+si}{\PYZob{}}\PY{n}{i}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}} \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{1}\PY{p}{,} \PY{n}{N\PYZus{}BLENDEN} \PY{o}{\PYZhy{}} \PY{l+m+mi}{1}\PY{p}{)}\PY{p}{]}
+            \PY{o}{+} \PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Eintrittsblende (LED)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+        \PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lage ab Austrittsblende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{z}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lochdurchmesser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{d}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{c+c1}{\PYZsh{} An der Eintrittsblende nicht definiert (nan): dort strahlt die LED direkt.}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{steilster Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{theta\PYZus{}steil}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Randstreifen am Steg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{streifen}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lage ab Austrittsblende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lochdurchmesser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{steilster Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Randstreifen am Steg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Mit Spiegel steht vor dem Fenster nur die Strecke bis zum Spiegel; der}
+\PY{c+c1}{\PYZsh{} Spiegelblock selbst kommt noch dazu.}
+\PY{n}{gerade} \PY{o}{=} \PY{n}{L\PYZus{}STAPEL} \PY{k}{if} \PY{n}{Z\PYZus{}SPIEGEL} \PY{o+ow}{is} \PY{k+kc}{None} \PY{k}{else} \PY{n}{Z\PYZus{}SPIEGEL}
+\PY{n}{STAPEL\PYZus{}KENNWERTE} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blendenabstand (abgewickelt)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}STAPEL}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lochsteg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{t\PYZus{}steg}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{wirksame Laenge (mit Steg)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{L\PYZus{}wirksam}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Rohr\PYZhy{}Innendurchmesser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{D\PYZus{}ROHR}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Restaufweitung in Luft}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{theta\PYZus{}luft}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Restaufweitung im Wasser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{theta\PYZus{}medium}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue G}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{G}\PY{l+s+si}{:}\PY{l+s+s2}{.4f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{kleinste Streulichtreserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{reserve}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{noetige Blendenzahl n\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Konvergenz ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{ok\PYZus{}winkel}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Streulicht dicht}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{ok\PYZus{}streulicht}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fase steil genug}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{STAPEL}\PY{o}{.}\PY{n}{ok\PYZus{}fase}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gerade Strecke vor dem Fenster}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{gerade}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{passt in die Bautiefe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{bool}\PY{p}{(}\PY{n}{gerade} \PY{o}{\PYZlt{}}\PY{o}{=} \PY{n}{bautiefe\PYZus{}c}\PY{p}{)}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{STAPEL}\PY{o}{.}\PY{n}{befund}\PY{p}{)}
+\PY{n}{tabellen} \PY{o}{=} \PY{p}{[}\PY{n}{BLENDEN\PYZus{}C}\PY{p}{,} \PY{n}{STAPEL\PYZus{}KENNWERTE}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}\PY{p}{]}
+
+\PY{k}{if} \PY{n}{Z\PYZus{}SPIEGEL} \PY{o+ow}{is} \PY{o+ow}{not} \PY{k+kc}{None}\PY{p}{:}
+    \PY{n}{SPIEGEL} \PY{o}{=} \PY{n}{umlenkspiegel}\PY{p}{(}\PY{n}{STAPEL}\PY{p}{,} \PY{n}{Z\PYZus{}SPIEGEL}\PY{p}{,} \PY{n}{kante}\PY{o}{=}\PY{n}{KANTE\PYZus{}SPIEGEL}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{befund}\PY{p}{)}
+    \PY{n}{tabellen}\PY{o}{.}\PY{n}{append}\PY{p}{(}
+        \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+            \PY{p}{\PYZob{}}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lage (abgewickelt)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{z\PYZus{}spiegel}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{zulaessiger Winkelfehler}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{kipp\PYZus{}max}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Grenze Blendenspiel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{kipp\PYZus{}blenden}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Grenze Achswinkel (ISO 5.3.1.1 c)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{kipp\PYZus{}norm}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahlkippung je Spiegelfehler}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{strahlkipp\PYZus{}je\PYZus{}kipp}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{steilstes Spiegelstreulicht (Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{theta\PYZus{}streu\PYZus{}medium}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{freier Rand fuer die Auflage}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{rand}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Spiegel gross genug}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{SPIEGEL}\PY{o}{.}\PY{n}{ok\PYZus{}groesse}\PY{p}{,}
+            \PY{p}{\PYZcb{}}\PY{p}{,}
+            \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Umlenkspiegel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{p}{)}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}
+    \PY{p}{)}
+
+\PY{n}{display}\PY{p}{(}\PY{o}{*}\PY{n}{tabellen}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+6 Blenden auf 71.6 mm, Rohr 6.0 mm: Restaufweitung 1.48 deg im Medium (ok).
+Streulicht dicht, kleinste Reserve 2.18. Lochsteg 1.00 mm: wirksame Laenge 72.6
+mm, Randstreifen bis 0.192 mm an der Blende bei 57.3 mm, an der Austrittsblende
+0.035 mm.
+Spiegel bei 20.0 mm: Winkelfehler hoechstens 0.60 deg (Blendenspiel bindet).
+Streulicht vom Spiegel tritt bis 8.1 deg im Medium aus. 10.0-mm-Spiegel: 2.88 mm
+Rand fuer die Auflage.
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                           Lage ab Austrittsblende  Lochdurchmesser  \textbackslash{}
+Blende                                                                
+Austrittsblende (Fenster)                      0.0              2.5   
+Zwischenblende 1                         14.320437              3.0   
+Zwischenblende 2                         28.640875              3.0   
+Zwischenblende 3                         42.961312              3.0   
+Zwischenblende 4                          57.28175              3.0   
+Eintrittsblende (LED)                    71.602187              2.5   
+
+                           steilster Strahl  Randstreifen am Steg  
+Blende                                                             
+Austrittsblende (Fenster)          1.999678              0.034915  
+Zwischenblende 1                   2.748563              0.048008  
+Zwischenblende 2                   3.662568              0.064011  
+Zwischenblende 3                   5.484534              0.096017  
+Zwischenblende 4                  10.870362              0.192033  
+Eintrittsblende (LED)                   NaN                   NaN  
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                      Wert
+Blendenabstand (abgewickelt)       71.6 mm
+Lochsteg                           1.00 mm
+wirksame Laenge (mit Steg)         72.6 mm
+Rohr-Innendurchmesser               6.0 mm
+Restaufweitung in Luft            1.97 deg
+Restaufweitung im Wasser          1.48 deg
+Etendue G                       0.0046 mm²
+kleinste Streulichtreserve            2.18
+noetige Blendenzahl n\_min                4
+Konvergenz ok                         True
+Streulicht dicht                      True
+Fase steil genug                      True
+gerade Strecke vor dem Fenster     20.0 mm
+passt in die Bautiefe                 True
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                     Umlenkspiegel
+Lage (abgewickelt)                         20.0 mm
+zulaessiger Winkelfehler                  0.60 deg
+  Grenze Blendenspiel                     0.60 deg
+  Grenze Achswinkel (ISO 5.3.1.1 c)       1.73 deg
+Strahlkippung je Spiegelfehler                1.44
+steilstes Spiegelstreulicht (Wasser)       8.1 deg
+freier Rand fuer die Auflage               2.88 mm
+Spiegel gross genug                           True
+    \end{Verbatim}
+
+    
+    \hypertarget{rohrdurchmesser-und-blendenzahl}{%
+\paragraph{Rohrdurchmesser und
+Blendenzahl}\label{rohrdurchmesser-und-blendenzahl}}
+
+Hinter jeder Zwischenblende liegt ein Schatten auf der Rohrwand, der mit
+der Stufe zwischen Lochrand und Wand wächst. Bei gleichmäßiger Teilung
+ist der Stapel dicht ab
+
+\[n_\mathrm{min} = \left\lceil 2 + \frac{1}{q} \right\rceil, \qquad q = \frac{R - r}{a + r}\]
+
+Blenden (beide äußeren eingerechnet), mit Rohrradius \(R\), Radius der
+Zwischenblenden \(r\) und Radius der äußeren Blenden \(a\). \textbf{Die
+Stapellänge kürzt sich heraus} --- sie bestimmt die Restaufweitung,
+nicht die Blendenzahl. Links vom Beginn jeder Kurve ist das Rohr nicht
+weiter als die Zwischenblenden: dort fällt kein Schatten, und keine
+Blendenzahl hilft. Ab \(q \ge 1\) genügt eine einzige Zwischenblende.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{104}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Kleinste Blendenzahl ueber dem Rohr\PYZhy{}Innendurchmesser, fuer den Strahl}
+\PY{c+c1}{\PYZsh{} aus der Zelle oben. Gilt fuer jede Stapellaenge.}
+\PY{n}{d\PYZus{}rohr\PYZus{}bereich} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{12.0}\PY{p}{,} \PY{l+m+mi}{1801}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{)}\PY{p}{)}
+\PY{k}{for} \PY{n}{farbe}\PY{p}{,} \PY{n}{spiel\PYZus{}mm} \PY{o+ow}{in} \PY{p}{(}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+m+mf}{0.10}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+m+mf}{0.25}\PY{p}{)}\PY{p}{,} \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+m+mf}{0.50}\PY{p}{)}\PY{p}{)}\PY{p}{:}
+    \PY{n}{kurve} \PY{o}{=} \PY{n}{blendenzahl\PYZus{}rohr}\PY{p}{(}\PY{n}{d\PYZus{}rohr\PYZus{}bereich}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL\PYZus{}C}\PY{p}{,} \PY{n}{spiel}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{spiel\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+    \PY{n}{auslegung} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{isclose}\PY{p}{(}\PY{n}{spiel\PYZus{}mm}\PY{p}{,} \PY{n}{SPIEL}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}
+        \PY{n}{d\PYZus{}rohr\PYZus{}bereich}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{kurve}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{n}{farbe}\PY{p}{,}
+        \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mf}{1.8} \PY{k}{if} \PY{n}{auslegung} \PY{k}{else} \PY{l+m+mf}{1.0}\PY{p}{,}
+        \PY{n}{label}\PY{o}{=}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Spiel }\PY{l+s+si}{\PYZob{}}\PY{n}{spiel\PYZus{}mm}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ mm}\PY{l+s+s2}{\PYZdq{}}\PY{o}{.}\PY{n}{replace}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{,}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+        \PY{o}{+} \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ (Auslegung)}\PY{l+s+s2}{\PYZdq{}} \PY{k}{if} \PY{n}{auslegung} \PY{k}{else} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{)}
+
+\PY{n}{punkt} \PY{o}{=} \PY{n}{blendenzahl\PYZus{}rohr}\PY{p}{(}\PY{n}{D\PYZus{}ROHR}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL\PYZus{}C}\PY{p}{,} \PY{n}{spiel}\PY{o}{=}\PY{n}{SPIEL}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{D\PYZus{}ROHR}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{punkt}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{o}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{black}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{markersize}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{,} \PY{n}{zorder}\PY{o}{=}\PY{l+m+mi}{3}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{annotate}\PY{p}{(}
+    \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Port C: }\PY{l+s+si}{\PYZob{}}\PY{n}{D\PYZus{}ROHR}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.0f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ mm, }\PY{l+s+s2}{\PYZdq{}}
+    \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}n\PYZus{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+se}{\PYZob{}\PYZob{}}\PY{l+s+s2}{min}\PY{l+s+se}{\PYZcb{}\PYZcb{}}\PY{l+s+s2}{ = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{int}\PY{p}{(}\PY{n}{punkt}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdl{}, gebaut }\PY{l+s+si}{\PYZob{}}\PY{n}{N\PYZus{}BLENDEN}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{xy}\PY{o}{=}\PY{p}{(}\PY{n}{D\PYZus{}ROHR}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{punkt}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{)}\PY{p}{,} \PY{n}{xytext}\PY{o}{=}\PY{p}{(}\PY{l+m+mf}{11.8}\PY{p}{,} \PY{l+m+mf}{6.5}\PY{p}{)}\PY{p}{,} \PY{n}{ha}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{right}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{arrowprops}\PY{o}{=}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{arrowstyle}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{linewidth}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+m+mf}{0.6}\PY{p}{\PYZcb{}}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{l+m+mi}{3}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{grey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mf}{0.6}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{text}\PY{p}{(}\PY{l+m+mf}{3.15}\PY{p}{,} \PY{l+m+mf}{2.2}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Untergrenze: eine Zwischenblende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{x\PYZhy{}small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{grey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set}\PY{p}{(}
+    \PY{n}{xlabel}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Rohr\PYZhy{}Innendurchmesser \PYZdl{}d\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Rohr\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{ylabel}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{kleinste Blendenzahl \PYZdl{}n\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}min\PYZcb{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{xlim}\PY{o}{=}\PY{p}{(}\PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{12.0}\PY{p}{)}\PY{p}{,} \PY{n}{ylim}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{16}\PY{p}{)}\PY{p}{,} \PY{n}{yticks}\PY{o}{=}\PY{n+nb}{range}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mi}{17}\PY{p}{,} \PY{l+m+mi}{2}\PY{p}{)}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{n}{frameon}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,} \PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{rohr\PYZus{}blendenzahl.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Auslegung: Rohr }\PY{l+s+si}{\PYZob{}}\PY{n}{D\PYZus{}ROHR}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, q = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{float}\PY{p}{(}\PY{n}{punkt}\PY{o}{.}\PY{n}{q}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{, n\PYZus{}min = }\PY{l+s+si}{\PYZob{}}\PY{n+nb}{int}\PY{p}{(}\PY{n}{punkt}\PY{o}{.}\PY{n}{n\PYZus{}min}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_17_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+Auslegung: Rohr 6 mm, q = 0.545, n\_min = 4
+    \end{Verbatim}
+
+    \hypertarget{gate-3-achswinkel-welche-led-gehuxf6rt-auf-die-achse}{%
+\subsection{Gate 3: Achswinkel --- welche LED gehört auf die
+Achse?}\label{gate-3-achswinkel-welche-led-gehuxf6rt-auf-die-achse}}
+
+Auf Port C sitzen zwei LEDs. Mindestens eine liegt damit neben der
+optischen Achse, und ihr Strahl trifft das Streuvolumen nicht mehr unter
+90°. ISO 5.3.1.1 c) lässt dafür 2,5° zu --- ein \textbf{shall}.
+
+Der zulässige Versatz ist entsprechend klein. Zwei nebeneinander
+sitzende LEDs kommen auf ein Vielfaches davon.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{105}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{ACHSVERSATZ} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{a\PYZus{}mm}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Versatz zulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{versatz\PYZus{}zulaessig}\PY{p}{(}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{a\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dtheta bei 5 mm Versatz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{achswinkel\PYZus{}abweichung}\PY{p}{(}
+                \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{5.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{a\PYZus{}mm}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+            \PY{p}{)}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{a\PYZus{}mm} \PY{o+ow}{in} \PY{p}{(}\PY{l+m+mf}{10.0}\PY{p}{,} \PY{l+m+mf}{13.8}\PY{p}{,} \PY{l+m+mf}{15.0}\PY{p}{,} \PY{l+m+mf}{20.0}\PY{p}{,} \PY{l+m+mf}{30.0}\PY{p}{,} \PY{l+m+mf}{40.0}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Versatz zulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dtheta bei 5 mm Versatz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand Quellenebene \PYZlt{}\PYZhy{}\PYZgt{} Streuvolumen in dieser Kammer: }\PY{l+s+si}{\PYZob{}}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{weg}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{C}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Folgerung fuer die Bestueckung von Port C:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  NIR 860 nm auf die Achse \PYZhy{}\PYZhy{} sie ist die normrelevante Quelle.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Blau daneben \PYZhy{}\PYZhy{} fuer Fluoreszenz gibt die Norm keinen Winkel vor.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ACHSVERSATZ}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Abstand Quellenebene <-> Streuvolumen in dieser Kammer: 13.8 mm
+Folgerung fuer die Bestueckung von Port C:
+  NIR 860 nm auf die Achse -- sie ist die normrelevante Quelle.
+  Blau daneben -- fuer Fluoreszenz gibt die Norm keinen Winkel vor.
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{105}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+         Versatz zulaessig  dtheta bei 5 mm Versatz
+Abstand
+10.0              0.436609                26.565051
+13.8              0.602521                19.916406
+15.0              0.654914                18.434949
+20.0              0.873219                14.036243
+30.0              1.309828                 9.462322
+40.0              1.746438                 7.125016
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{blendenauslegung}{%
+\subsection{Blendenauslegung}\label{blendenauslegung}}
+
+Gesucht ist das Paar mit der größten Etendue, das den geforderten
+Halbwertswinkel einstellt und dabei Mindestdurchmesser, Bauraum, Bohrung
+und Sensorkegel einhält.
+
+Der Suchraum ist eindimensional, nicht zweidimensional: zu jedem
+Verhältnis \texttt{d2/d1} liegt die beste Baugröße fest, weil die
+Etendue quadratisch mit ihr wächst und die Winkel unverändert lässt.
+Gesucht wird deshalb nur über das Verhältnis --- der Abstand ist
+Ergebnis, nicht Vorgabe.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{106}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{zeilen} \PY{o}{=} \PY{p}{[}\PY{p}{]}
+\PY{k}{for} \PY{n}{omega\PYZus{}grad} \PY{o+ow}{in} \PY{p}{(}\PY{l+m+mf}{20.0}\PY{p}{,} \PY{l+m+mf}{22.0}\PY{p}{,} \PY{l+m+mf}{24.0}\PY{p}{,} \PY{l+m+mf}{25.0}\PY{p}{,} \PY{l+m+mf}{26.0}\PY{p}{,} \PY{l+m+mf}{28.0}\PY{p}{,} \PY{l+m+mf}{30.0}\PY{p}{)}\PY{p}{:}
+    \PY{n}{b} \PY{o}{=} \PY{n}{blendenpaar}\PY{p}{(}
+        \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{omega\PYZus{}grad}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{D\PYZus{}MIN}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{p}{,}
+        \PY{n}{d1\PYZus{}fest}\PY{o}{=}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{,}                    \PY{c+c1}{\PYZsh{} eingebaut, nicht waehlbar}
+        \PY{n}{d2\PYZus{}max}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{p}{,}   \PY{c+c1}{\PYZsh{} Bohrung begrenzt}
+        \PY{n}{a\PYZus{}aktiv}\PY{o}{=}\PY{n}{kreis\PYZus{}flaeche\PYZus{}d}\PY{p}{(}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{)}\PY{p}{,}
+        \PY{n}{n\PYZus{}wasser}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}\PY{p}{,}
+    \PY{p}{)}
+    \PY{n}{zeilen}\PY{o}{.}\PY{n}{append}\PY{p}{(}\PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{omega}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{omega\PYZus{}grad}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{verhaeltnis}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{verhaeltnis}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{d1}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{d2}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{L}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{antwort}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{G}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{G}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm**2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{k}\PY{o}{.}\PY{n}{magnitude}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gueltig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{b}\PY{o}{.}\PY{n}{gueltig}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{)}
+
+\PY{n}{auslegung} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{n}{zeilen}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{omega}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{auslegung}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{106}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+       verhaeltnis   d1        d2         L  theta\_max         G         k  \textbackslash{}
+omega
+20.0      1.115353  0.9  1.003817  1.794607  27.942703  0.137519  0.147053
+22.0      1.115353  0.9  1.003817  1.623588  30.383073  0.163791  0.175147
+24.0      1.115353  0.9  1.003817  1.480349  32.742225  0.191694  0.204985
+25.0      1.115353  0.9  1.003817  1.417061  33.891173  0.206207  0.220503
+26.0      1.115353  0.9  1.003817  1.358471  35.019726  0.221067  0.236394
+28.0      1.115353  0.9  1.003817  1.253365  37.216022  0.251757  0.269211
+30.0      1.115353  0.9  1.003817  1.161668  39.332302  0.283622  0.303285
+
+       gueltig
+omega
+20.0      True
+22.0      True
+24.0      True
+25.0      True
+26.0      True
+28.0      True
+30.0      True
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{107}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Der gewaehlte Auslegungspunkt, auf das Fertigungsraster gerundet.}
+\PY{n}{BLENDEN} \PY{o}{=} \PY{n}{blendenpaar}\PY{p}{(}
+    \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{D\PYZus{}MIN}\PY{p}{,} \PY{n}{l\PYZus{}max}\PY{p}{,}
+    \PY{n}{d1\PYZus{}fest}\PY{o}{=}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{,}
+    \PY{n}{d2\PYZus{}max}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{p}{,}
+    \PY{n}{a\PYZus{}aktiv}\PY{o}{=}\PY{n}{kreis\PYZus{}flaeche\PYZus{}d}\PY{p}{(}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{)}\PY{p}{,}
+    \PY{n}{raster}\PY{o}{=}\PY{n}{RASTER}\PY{p}{,}
+    \PY{n}{n\PYZus{}wasser}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n}{AUSLEGUNGSPUNKT} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d1 (detektorseitig, Pinhole)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{d1}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d2 (kammerseitig)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{d2}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L (Blendenabstand)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{L}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}0 (Plateau, im Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{norm}\PY{o}{.}\PY{n}{theta\PYZus{}0}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}fwhm (im Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{norm}\PY{o}{.}\PY{n}{theta\PYZus{}fwhm}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max (im Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{norm}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Omega\PYZus{}theta (voll, im Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{norm}\PY{o}{.}\PY{n}{omega\PYZus{}theta}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue G}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{G}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{apply}\PY{p}{(}\PY{k}{lambda} \PY{n}{q}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{q}\PY{l+s+si}{:}\PY{l+s+s2}{.3f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{AUSLEGUNGSPUNKT}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Durchsatz k (gegen den Chip)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{=} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{BLENDEN}\PY{o}{.}\PY{n}{k}\PY{o}{.}\PY{n}{magnitude}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{BLENDEN}\PY{o}{.}\PY{n}{befund}\PY{p}{)}
+\PY{n}{AUSLEGUNGSPUNKT}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+d1 = 0.90 mm, d2 = 1.00 mm, L = 1.41 mm. Omega\_theta = 25.00 deg im Wasser,
+innerhalb 20 bis 30 deg (ISO 7027-1 5.3.1.1 d).
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{107}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                                     Wert
+d1 (detektorseitig, Pinhole)     0.900 mm
+d2 (kammerseitig)                1.000 mm
+L (Blendenabstand)               1.410 mm
+theta\_0 (Plateau, im Wasser)    1.524 deg
+theta\_fwhm (im Wasser)         12.500 deg
+theta\_max (im Wasser)          24.789 deg
+Omega\_theta (voll, im Wasser)  25.000 deg
+Etendue G                       0.207 mm²
+Durchsatz k (gegen den Chip)       0.2209
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{die-winkelantwort}{%
+\subsubsection{Die Winkelantwort}\label{die-winkelantwort}}
+
+Der Grund, warum die Auslegung nicht mehr über zwei geschlossene Formeln
+läuft: der Halbwertswinkel liegt zwischen Plateaugrenze und Nullstelle,
+folgt aber keiner von beiden. Er kommt aus derselben Kurve wie sie.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{108}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{antwort} \PY{o}{=} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{antwort}
+\PY{n}{theta\PYZus{}grad} \PY{o}{=} \PY{n}{antwort}\PY{o}{.}\PY{n}{theta}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{theta\PYZus{}grad}\PY{p}{,} \PY{n}{antwort}\PY{o}{.}\PY{n}{tau}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{fill\PYZus{}between}\PY{p}{(}\PY{n}{theta\PYZus{}grad}\PY{p}{,} \PY{n}{antwort}\PY{o}{.}\PY{n}{tau}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.15}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{k}{for} \PY{n}{winkel}\PY{p}{,} \PY{n}{name}\PY{p}{,} \PY{n}{stil} \PY{o+ow}{in} \PY{p}{(}
+    \PY{p}{(}\PY{n}{antwort}\PY{o}{.}\PY{n}{theta\PYZus{}0}\PY{p}{,} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{theta\PYZus{}0\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{(}\PY{n}{antwort}\PY{o}{.}\PY{n}{theta\PYZus{}fwhm}\PY{p}{,} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{theta\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}FWHM\PYZcb{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{p}{(}\PY{n}{antwort}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{p}{,} \PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{theta\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}max\PYZcb{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+\PY{p}{)}\PY{p}{:}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{axvline}\PY{p}{(}\PY{n}{winkel}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{crimson}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{n}{stil}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{)}
+    \PY{n}{ax}\PY{o}{.}\PY{n}{annotate}\PY{p}{(}\PY{n}{name}\PY{p}{,} \PY{p}{(}\PY{n}{winkel}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{l+m+mf}{1.02}\PY{p}{)}\PY{p}{,} \PY{n}{ha}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{center}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+                \PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{crimson}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{l+m+mf}{0.5}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{grey}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mf}{0.6}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZhy{}\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set}\PY{p}{(}\PY{n}{xlabel}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Halbwinkel in Luft \PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{theta\PYZdl{} / \PYZdl{}\PYZca{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{circ\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+       \PY{n}{ylabel}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Transmissionsgrad \PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{tau\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+       \PY{n}{ylim}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mf}{1.1}\PY{p}{)}\PY{p}{,} \PY{n}{xlim}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{k+kc}{None}\PY{p}{)}\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{winkelantwort.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_24_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{blendenfeld}{%
+\subsection{Blendenfeld}\label{blendenfeld}}
+
+Der Zielkonflikt, den die Optimierung nur als Ergebnis zurückgibt: nach
+oben im Normfenster wächst die erreichbare Etendue, zugleich wächst der
+Randstrahlwinkel und läuft gegen den Sensorkegel. Wo diese Grenze
+bindet, weicht die Auslegung auf ungleiche Blenden aus und verliert
+dabei wieder Etendue.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{109}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{feld\PYZus{}blenden} \PY{o}{=} \PY{n}{blenden\PYZus{}feld}\PY{p}{(}
+    \PY{n}{omega\PYZus{}bereich}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mf}{20.0}\PY{p}{,} \PY{l+m+mf}{30.25}\PY{p}{,} \PY{l+m+mf}{0.25}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{n}{verhaeltnis\PYZus{}bereich}\PY{o}{=}\PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{4.05}\PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{)}\PY{p}{,}
+    \PY{n}{d\PYZus{}min}\PY{o}{=}\PY{n}{D\PYZus{}MIN}\PY{p}{,}
+    \PY{n}{l\PYZus{}max}\PY{o}{=}\PY{n}{l\PYZus{}max}\PY{p}{,}
+    \PY{n}{n\PYZus{}wasser}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{n\PYZus{}wasser}\PY{p}{,}
+    \PY{n}{d1\PYZus{}fest}\PY{o}{=}\PY{n}{D\PYZus{}PINHOLE}\PY{p}{,}                    \PY{c+c1}{\PYZsh{} eingebaut, nicht waehlbar}
+    \PY{n}{d2\PYZus{}max}\PY{o}{=}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{p}{,}   \PY{c+c1}{\PYZsh{} Bohrung begrenzt}
+\PY{p}{)}
+
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.9}\PY{p}{)}\PY{p}{)}
+\PY{n}{plot\PYZus{}feld}\PY{p}{(}
+    \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{omega}\PY{p}{,} \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{verhaeltnis}\PY{p}{,} \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{G}\PY{p}{,}
+    \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{gueltig}\PY{p}{,}
+    \PY{n}{x\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{Omega\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{theta\PYZdl{} im Wasser / \PYZdl{}\PYZca{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{circ\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{y\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{\PYZdl{}d\PYZus{}2/d\PYZus{}1\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{z\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue \PYZdl{}G\PYZdl{} / mm\PYZdl{}\PYZca{}2\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{punkt}\PY{o}{=}\PY{p}{(}\PY{n}{OMEGA\PYZus{}SOLL}\PY{o}{.}\PY{n}{magnitude}\PY{p}{,} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{verhaeltnis}\PY{p}{)}\PY{p}{,}
+    \PY{n}{ax}\PY{o}{=}\PY{n}{ax}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{blendenfeld.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{BLENDENFELD\PYZus{}MASKEN} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{name}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{verworfen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{int}\PY{p}{(}\PY{p}{(}\PY{o}{\PYZti{}}\PY{n}{maske}\PY{p}{)}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Anteil}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}\PY{o}{\PYZti{}}\PY{n}{maske}\PY{p}{)}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{)}\PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{name}\PY{p}{,} \PY{n}{maske} \PY{o+ow}{in} \PY{p}{(}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Mindestdurchmesser}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{ok\PYZus{}d\PYZus{}min}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Sensorkegel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{ok\PYZus{}begrenzt}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gesamt zulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{o}{\PYZti{}}\PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{gueltig}\PY{p}{)}\PY{p}{,}
+        \PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Gitterpunkte: }\PY{l+s+si}{\PYZob{}}\PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{gueltig}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ von }\PY{l+s+si}{\PYZob{}}\PY{n}{feld\PYZus{}blenden}\PY{o}{.}\PY{n}{gueltig}\PY{o}{.}\PY{n}{size}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ zulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{BLENDENFELD\PYZus{}MASKEN}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_26_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+Gitterpunkte: 2378 von 2501 zulaessig
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{109}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                    verworfen    Anteil
+Pruefung
+Mindestdurchmesser        123  0.049180
+Sensorkegel                13  0.005198
+gesamt zulaessig         2378  0.950820
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{die-drei-modi-durch-die-kammer}{%
+\subsection{Die drei Modi durch die
+Kammer}\label{die-drei-modi-durch-die-kammer}}
+
+Jetzt wird der ausgelegte Blendenstapel gegen alles geprüft, was die
+Kammergeometrie vorgibt. Die harte nephelometrische Bedingung ist dabei,
+dass der Empfangskegel \textbf{kein beleuchtetes Ende des
+Anregungsstrahls} sieht --- weder das Eintrittsfenster von Port C noch
+den Strahlfleck auf der geschwärzten Wand gegenüber. Ohne Lichtfalle ist
+dieser Fleck eine diffus abstrahlende Fläche, keine dunkle Öffnung; er
+muss sicher außerhalb des Sichtfelds liegen.
+
+Dass der Kegel überhaupt \emph{Wand} trifft, ist dagegen normal und
+unvermeidbar: ein 8-mm-Blendenpaar mit 25° Öffnungswinkel weitet sich
+über 30 mm Wasser auf rund 38 mm auf. Diese Fläche muss geschwärzt sein,
+nicht abwesend.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{110}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{D\PYZus{}STRAHL} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{2.5}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}   \PY{c+c1}{\PYZsh{} passt mit 72 mm Stapel in die 80 mm an Port C}
+
+\PY{n}{PFADE} \PY{o}{=} \PY{p}{\PYZob{}}\PY{n}{m}\PY{o}{.}\PY{n}{name}\PY{p}{:} \PY{n}{pfad}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{m}\PY{p}{,} \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{D\PYZus{}MIN}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{)} \PY{k}{for} \PY{n}{m} \PY{o+ow}{in} \PY{n}{MODI}\PY{p}{\PYZcb{}}
+
+\PY{n}{MODI\PYZus{}ERGEBNIS} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Modus}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{name}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Winkel ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{ok\PYZus{}winkel}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fenster ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{ok\PYZus{}fenster}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blende begrenzt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{ok\PYZus{}begrenzt}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahlenden ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{ok\PYZus{}strahlenden}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bautiefe ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{ok\PYZus{}bautiefe}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Boden/Decke frei}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o+ow}{not} \PY{n}{p}\PY{o}{.}\PY{n}{boden\PYZus{}decke}\PY{o}{.}\PY{n}{sichtbar}\PY{p}{,}   \PY{c+c1}{\PYZsh{} Gueteangabe}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gueltig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p}\PY{o}{.}\PY{n}{gueltig}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{name}\PY{p}{,} \PY{n}{p} \PY{o+ow}{in} \PY{n}{PFADE}\PY{o}{.}\PY{n}{items}\PY{p}{(}\PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Modus}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{p\PYZus{}ref} \PY{o}{=} \PY{n}{PFADE}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Truebung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}
+\PY{n}{STRAHLENGANG} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{Series}\PY{p}{(}
+    \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Empfangskegel am Streuvolumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{d\PYZus{}kegel\PYZus{}streuvolumen}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Streuvolumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{v\PYZus{}streu}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Weg Quelle \PYZhy{}\PYZgt{} Streuvolumen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{weg\PYZus{}quelle}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Weg Streuvolumen \PYZhy{}\PYZgt{} Detektor}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{weg\PYZus{}detektor}\PY{p}{,}
+    \PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{n}{name}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Wert}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{)}\PY{o}{.}\PY{n}{apply}\PY{p}{(}\PY{k}{lambda} \PY{n}{q}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{q}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{STRAHLENGANG}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fenstertransmission je Scheibe}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{=} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{t\PYZus{}fenster}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}
+
+\PY{c+c1}{\PYZsh{} Fuellt der Strahl das Sichtfeld? Das Signalbudget rechnet E*beta*G*ell mit}
+\PY{c+c1}{\PYZsh{} ell = d\PYZus{}strahl und setzt damit ein gefuelltes Sichtfeld voraus. Hier ist}
+\PY{c+c1}{\PYZsh{} das Sichtfeld rund 14 mm weit, der Strahl 2.5 mm \PYZhy{}\PYZhy{} die wirksame}
+\PY{c+c1}{\PYZsh{} Ueberlapplaenge ist entsprechend kuerzer, und genau die gehoert ins Budget.}
+\PY{n}{ueberlapp} \PY{o}{=} \PY{n}{ueberlapp\PYZus{}kegel\PYZus{}strahl}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{blenden}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{)}
+\PY{n}{STRAHLENGANG}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{wirksame Ueberlapplaenge ell\PYZus{}eff}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{=} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{ueberlapp}\PY{o}{.}\PY{n}{ell\PYZus{}eff}\PY{l+s+si}{:}\PY{l+s+s2}{.3f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}
+\PY{n}{STRAHLENGANG}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fuellgrad ell\PYZus{}eff / d\PYZus{}Strahl}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]} \PY{o}{=} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{ueberlapp}\PY{o}{.}\PY{n}{fuellgrad}\PY{l+s+si}{:}\PY{l+s+s2}{.3f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}
+
+\PY{n}{wand} \PY{o}{=} \PY{n}{strahl\PYZus{}abschluss}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{,} \PY{n}{NORM\PYZus{}KONVERGENZ\PYZus{}MAX}\PY{p}{)}
+\PY{n}{ABSCHLUSS} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Eintrittsfenster Port C im Sichtfeld?}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}eintritt}\PY{o}{.}\PY{n}{kegel\PYZus{}radius}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}eintritt}\PY{o}{.}\PY{n}{abstand\PYZus{}achse}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}eintritt}\PY{o}{.}\PY{n}{reserve}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o+ow}{not} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}eintritt}\PY{o}{.}\PY{n}{sichtbar}\PY{p}{\PYZcb{}}\PY{p}{,}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahlfleck auf der Wand im Sichtfeld?}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}wand}\PY{o}{.}\PY{n}{kegel\PYZus{}radius}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}wand}\PY{o}{.}\PY{n}{abstand\PYZus{}achse}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}wand}\PY{o}{.}\PY{n}{reserve}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o+ow}{not} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{strahl\PYZus{}wand}\PY{o}{.}\PY{n}{sichtbar}\PY{p}{\PYZcb{}}\PY{p}{,}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegel endet in Bohrung Port B?}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{sicht}\PY{o}{.}\PY{n}{d\PYZus{}fussabdruck}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{sicht}\PY{o}{.}\PY{n}{d\PYZus{}ziel}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{sicht}\PY{o}{.}\PY{n}{reserve}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{sicht}\PY{o}{.}\PY{n}{ok}\PY{p}{\PYZcb{}}\PY{p}{,}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Boden/Decke ausserhalb des Sichtfelds?}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{boden\PYZus{}decke}\PY{o}{.}\PY{n}{z\PYZus{}wand}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{boden\PYZus{}decke}\PY{o}{.}\PY{n}{h\PYZus{}halb}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{boden\PYZus{}decke}\PY{o}{.}\PY{n}{reserve}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{o+ow}{not} \PY{n}{p\PYZus{}ref}\PY{o}{.}\PY{n}{boden\PYZus{}decke}\PY{o}{.}\PY{n}{sichtbar}\PY{p}{\PYZcb{}}\PY{p}{,}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahl endet ganz auf der schwarzen Wand?}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{wand}\PY{o}{.}\PY{n}{d\PYZus{}fussabdruck}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{wand}\PY{o}{.}\PY{n}{d\PYZus{}ziel}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{wand}\PY{o}{.}\PY{n}{reserve}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ok}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{wand}\PY{o}{.}\PY{n}{ok}\PY{p}{\PYZcb{}}\PY{p}{,}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kegelradius}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Achsabstand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{display}\PY{p}{(}\PY{n}{MODI\PYZus{}ERGEBNIS}\PY{p}{,} \PY{n}{STRAHLENGANG}\PY{o}{.}\PY{n}{to\PYZus{}frame}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{ABSCHLUSS}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                     Winkel ok  Fenster ok  Blende begrenzt  Strahlenden ok  \textbackslash{}
+Modus                                                                         
+Truebung                  True        True             True            True   
+Fluoreszenz               True        True             True            True   
+Reflexion und Farbe       True        True             True            True   
+
+                     Bautiefe ok  Boden/Decke frei  gueltig  
+Modus                                                        
+Truebung                    True             False     True  
+Fluoreszenz                 True             False     True  
+Reflexion und Farbe         True             False     True  
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                       Wert
+Empfangskegel am Streuvolumen      13.71 mm
+Streuvolumen                      57.15 mm³
+Weg Quelle -> Streuvolumen         13.80 mm
+Weg Streuvolumen -> Detektor       13.80 mm
+Fenstertransmission je Scheibe       0.9583
+wirksame Ueberlapplaenge ell\_eff   0.644 mm
+Fuellgrad ell\_eff / d\_Strahl          0.257
+    \end{Verbatim}
+
+    
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+                                           Kegelradius  Achsabstand   Reserve  \textbackslash{}
+Pruefung                                                                        
+Eintrittsfenster Port C im Sichtfeld?         7.433179         13.8  1.856541   
+Strahlfleck auf der Wand im Sichtfeld?        7.433179         13.8  1.856541   
+Kegel endet in Bohrung Port B?               26.426149         11.0  0.416254   
+Boden/Decke ausserhalb des Sichtfelds?       14.423773          7.5  0.519975   
+Strahl endet ganz auf der schwarzen Wand?     3.945463         15.0  3.801835   
+
+                                              ok  
+Pruefung                                          
+Eintrittsfenster Port C im Sichtfeld?       True  
+Strahlfleck auf der Wand im Sichtfeld?      True  
+Kegel endet in Bohrung Port B?             False  
+Boden/Decke ausserhalb des Sichtfelds?     False  
+Strahl endet ganz auf der schwarzen Wand?   True  
+    \end{Verbatim}
+
+    
+    \hypertarget{kammerseitige-blende-kreis-oder-schlitz}{%
+\subsection{Kammerseitige Blende: Kreis oder
+Schlitz}\label{kammerseitige-blende-kreis-oder-schlitz}}
+
+Zwei Befunde aus der Tabelle oben bestimmen die Blendenwahl:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Der Strahl füllt das Sichtfeld nicht.} Füllgrad rund 0,26 ---
+  drei Viertel des Sichtfelds sehen dunkles Wasser. Das kostet kein
+  Signal, bringt aber Untergrund.
+\item
+  \textbf{Das Sichtfeld erreicht Boden und Decke.} Die Kammer ist 15 mm
+  hoch, das runde Sichtfeld an der Gegenwand fast doppelt so hoch. Diese
+  Flächen werden vom Streulicht beleuchtet und sind aus PMMA unter
+  blauer Anregung selbst fluoreszent. Solcher Untergrund lässt sich
+  nicht wegmitteln und driftet mit Belag.
+\end{enumerate}
+
+\textbf{Der Streuwinkel hängt nur von der Neigung längs des Strahls ab.}
+Ein Detektorstrahl, der quer dazu geneigt ist, sieht den Anregungsstrahl
+weiterhin exakt unter 90°. Deshalb darf die kammerseitige Blende quer
+zum Strahl schmal sein, ohne Ω\_θ zu berühren --- ein Schlitz statt
+eines Kreises.
+
+Der Preis: damit der Schlitz das Sichtfeld in der Höhe begrenzen kann,
+muss das Pinhole weiter zurück, und das Signal fällt grob mit dem
+Abstand Pinhole--Strahl.
+
+\textbf{Einbaulage:} die lange Seite des Schlitzes liegt \textbf{längs
+des Strahls} (Port C → Wand). Um 90° verdreht schneidet er genau die
+Richtung, die Ω\_θ bestimmt.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{111}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{L\PYZus{}BEREICH} \PY{o}{=} \PY{p}{(}\PY{l+m+mf}{2.0}\PY{p}{,} \PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{4.0}\PY{p}{,} \PY{l+m+mf}{6.0}\PY{p}{,} \PY{l+m+mf}{8.0}\PY{p}{,} \PY{l+m+mf}{12.0}\PY{p}{)}
+
+\PY{n}{varianten} \PY{o}{=} \PY{p}{[}\PY{n}{kreisblende}\PY{p}{(}\PY{n}{BLENDEN}\PY{o}{.}\PY{n}{d2}\PY{p}{,} \PY{n}{BLENDEN}\PY{o}{.}\PY{n}{L}\PY{p}{)}\PY{p}{]} \PY{o}{+} \PY{p}{[}
+    \PY{n}{schlitz\PYZus{}auslegen}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{L}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{,} \PY{n}{D\PYZus{}PINHOLE}\PY{p}{)}
+    \PY{k}{for} \PY{n}{L} \PY{o+ow}{in} \PY{n}{L\PYZus{}BEREICH}
+\PY{p}{]}
+\PY{n}{pfade\PYZus{}blende} \PY{o}{=} \PY{p}{[}
+    \PY{n}{detektorpfad}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{bl}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{,} \PY{n}{D\PYZus{}PINHOLE}\PY{p}{,} \PY{n}{d\PYZus{}min}\PY{o}{=}\PY{n}{D\PYZus{}MIN}\PY{p}{)} \PY{k}{for} \PY{n}{bl} \PY{o+ow}{in} \PY{n}{varianten}
+\PY{p}{]}
+\PY{n}{bezug} \PY{o}{=} \PY{n}{pfade\PYZus{}blende}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{g\PYZus{}ell\PYZus{}eff}
+
+\PY{n}{BLENDENVERGLEICH} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{blende}\PY{o}{.}\PY{n}{beschreibung}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{blende}\PY{o}{.}\PY{n}{L}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Omega\PYZus{}theta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{omega\PYZus{}theta}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Signal relativ}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}\PY{n}{d}\PY{o}{.}\PY{n}{g\PYZus{}ell\PYZus{}eff} \PY{o}{/} \PY{n}{bezug}\PY{p}{)}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{dimensionless}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{o}{.}\PY{n}{magnitude}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fuellgrad}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{fuellgrad}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Boden/Decke}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{anteil\PYZus{}boden\PYZus{}decke}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve Strahlende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{reserve\PYZus{}strahlende}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{passt in Bohrung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{ok\PYZus{}bohrung}\PY{p}{,}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Breite \PYZgt{}= d\PYZus{}min}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{ok\PYZus{}d\PYZus{}min}\PY{p}{,}
+        \PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{d} \PY{o+ow}{in} \PY{n}{pfade\PYZus{}blende}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Omega\PYZus{}theta}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{\PYZcb{}}\PY{p}{)}
+
+\PY{n}{BLENDENVERGLEICH}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{111}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                                  Blende         L  Omega\_theta  theta\_max  \textbackslash{}
+0                      Kreis d = 1.00 mm  1.409528    25.000022  33.979358
+1  Schlitz 1.21 x 1.12 mm (lang x breit)       2.0         25.0  27.759078
+2  Schlitz 1.81 x 1.21 mm (lang x breit)       3.0         25.0  24.290978
+3  Schlitz 2.41 x 1.29 mm (lang x breit)       4.0         25.0   22.48113
+4  Schlitz 3.62 x 1.42 mm (lang x breit)       6.0         25.0  20.622712
+5  Schlitz 4.82 x 1.53 mm (lang x breit)       8.0         25.0  19.675921
+6  Schlitz 7.23 x 1.69 mm (lang x breit)      12.0         25.0  18.717807
+
+   Signal relativ  Fuellgrad  Boden/Decke  Reserve Strahlende  \textbackslash{}
+0        1.000000   0.257097     0.149652            1.723049
+1        0.929152   0.265753     0.087629            2.083753
+2        0.874393   0.332141     0.004930            2.220864
+3        0.824575   0.385163     0.000000            2.257508
+4        0.736191   0.461513     0.000000            2.202787
+5        0.663122   0.514257     0.000000            2.069701
+6        0.554884   0.580894     0.000000            1.797756
+
+   passt in Bohrung  Breite >= d\_min
+0              True             True
+1              True             True
+2              True             True
+3              True             True
+4              True             True
+5              True             True
+6              True             True
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{112}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{)}\PY{p}{)}
+
+\PY{n}{schlitze} \PY{o}{=} \PY{n}{pfade\PYZus{}blende}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}
+\PY{n}{Ls} \PY{o}{=} \PY{p}{[}\PY{n}{d}\PY{o}{.}\PY{n}{blende}\PY{o}{.}\PY{n}{L}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)} \PY{k}{for} \PY{n}{d} \PY{o+ow}{in} \PY{n}{schlitze}\PY{p}{]}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{Ls}\PY{p}{,} \PY{p}{[}\PY{p}{(}\PY{n}{d}\PY{o}{.}\PY{n}{g\PYZus{}ell\PYZus{}eff} \PY{o}{/} \PY{n}{bezug}\PY{p}{)}\PY{o}{.}\PY{n}{magnitude} \PY{k}{for} \PY{n}{d} \PY{o+ow}{in} \PY{n}{schlitze}\PY{p}{]}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{o\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Signal, Schlitz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{Ls}\PY{p}{,} \PY{p}{[}\PY{n}{d}\PY{o}{.}\PY{n}{fuellgrad} \PY{k}{for} \PY{n}{d} \PY{o+ow}{in} \PY{n}{schlitze}\PY{p}{]}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{s\PYZhy{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fuellgrad, Schlitz}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C0}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Signal, Kreis heute}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{n}{pfade\PYZus{}blende}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{o}{.}\PY{n}{fuellgrad}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{C1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{linewidth}\PY{o}{=}\PY{l+m+mf}{0.8}\PY{p}{,} \PY{n}{linestyle}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+           \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fuellgrad, Kreis heute}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{set}\PY{p}{(}\PY{n}{xlabel}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand Pinhole\PYZhy{}\PYZhy{}Schlitz \PYZdl{}L\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{ylabel}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{relativ zur Kreisblende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+       \PY{n}{ylim}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{l+m+mf}{1.1}\PY{p}{)}\PY{p}{)}
+\PY{n}{ax}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{n}{loc}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{lower center}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}to\PYZus{}anchor}\PY{o}{=}\PY{p}{(}\PY{l+m+mf}{0.5}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{)}\PY{p}{,} \PY{n}{ncol}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{,} \PY{n}{frameon}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,}
+          \PY{n}{fontsize}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{small}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{schlitz\PYZus{}abwaegung.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_31_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{gewuxe4hlte-blende}{%
+\subsubsection{Gewählte Blende}\label{gewuxe4hlte-blende}}
+
+Das Knie der Kurve liegt bei L ≈ 4 mm: Boden und Decke verschwinden
+vollständig aus dem Sichtfeld, die Reserve gegen die Strahlenden steigt,
+für rund 18 \% Signal. Größere Abstände lohnen nur, wenn Messungen
+zeigen, dass die Messung untergrund- und nicht rauschbegrenzt ist.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{113}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{L\PYZus{}SCHLITZ} \PY{o}{=} \PY{n}{Q\PYZus{}}\PY{p}{(}\PY{l+m+mf}{4.0}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{SCHLITZ} \PY{o}{=} \PY{n}{schlitz\PYZus{}auslegen}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,} \PY{n}{L\PYZus{}SCHLITZ}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{,} \PY{n}{D\PYZus{}PINHOLE}\PY{p}{)}
+\PY{n}{SCHLITZPFAD} \PY{o}{=} \PY{n}{detektorpfad}\PY{p}{(}\PY{n}{KAMMER}\PY{p}{,} \PY{n}{SCHLITZ}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{p}{,} \PY{n}{D\PYZus{}PINHOLE}\PY{p}{,} \PY{n}{d\PYZus{}min}\PY{o}{=}\PY{n}{D\PYZus{}MIN}\PY{p}{)}
+\PY{n}{KREISPFAD} \PY{o}{=} \PY{n}{pfade\PYZus{}blende}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}
+
+\PY{k}{def}\PY{+w}{ }\PY{n+nf}{\PYZus{}zeile}\PY{p}{(}\PY{n}{d}\PY{p}{)}\PY{p}{:}
+    \PY{k}{return} \PY{p}{\PYZob{}}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Oeffnung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{d}\PY{o}{.}\PY{n}{blende}\PY{o}{.}\PY{n}{beschreibung}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand Pinhole \PYZhy{}\PYZgt{} Blende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{blende}\PY{o}{.}\PY{n}{L}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Omega\PYZus{}theta (voll, Wasser)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{omega\PYZus{}theta}\PY{l+s+si}{:}\PY{l+s+s2}{.2f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max laengs (Luft)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Abstand zum Sensorkegel}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{p}{(}\PY{n}{THETA\PYZus{}HCA}\PY{+w}{ }\PY{o}{\PYZhy{}}\PY{+w}{ }\PY{n}{d}\PY{o}{.}\PY{n}{theta\PYZus{}max}\PY{p}{)}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{deg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue G}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{g}\PY{l+s+si}{:}\PY{l+s+s2}{.4f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{G * ell\PYZus{}eff (Signal)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{g\PYZus{}ell\PYZus{}eff}\PY{l+s+si}{:}\PY{l+s+s2}{.4f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Fuellgrad}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{fuellgrad}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Sichtfeld am Strahl (halb, y x z)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:}
+            \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{y\PYZus{}sichtfeld}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ x }\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{z\PYZus{}sichtfeld}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{mm}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.1f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Hoehe an der Gegenwand (halb)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{z\PYZus{}wand}\PY{l+s+si}{:}\PY{l+s+s2}{.1f\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue auf Boden/Decke}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{l+m+mi}{100}\PY{+w}{ }\PY{o}{*}\PY{+w}{ }\PY{n}{d}\PY{o}{.}\PY{n}{anteil\PYZus{}boden\PYZus{}decke}\PY{l+s+si}{:}\PY{l+s+s2}{.0f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ \PYZpc{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+        \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve Strahlende}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{d}\PY{o}{.}\PY{n}{reserve\PYZus{}strahlende}\PY{l+s+si}{:}\PY{l+s+s2}{.2f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{p}{\PYZcb{}}
+
+\PY{n}{BLENDENWAHL} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Kreis (bisher)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{\PYZus{}zeile}\PY{p}{(}\PY{n}{KREISPFAD}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Schlitz (gewaehlt)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{\PYZus{}zeile}\PY{p}{(}\PY{n}{SCHLITZPFAD}\PY{p}{)}\PY{p}{\PYZcb{}}
+\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Einbau: lange Seite laengs des Strahls (Port C \PYZhy{}\PYZgt{} Wand), }\PY{l+s+s2}{\PYZdq{}}
+      \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Schlitz an der Luftseite der Scheibe, Pinhole }\PY{l+s+s2}{\PYZdq{}}
+      \PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+si}{\PYZob{}}\PY{n}{L\PYZus{}SCHLITZ}\PY{l+s+si}{:}\PY{l+s+s2}{\PYZti{}P}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ dahinter.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{BLENDENWAHL}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Einbau: lange Seite laengs des Strahls (Port C -> Wand), Schlitz an der
+Luftseite der Scheibe, Pinhole 4.0 mm dahinter.
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{113}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                                      Kreis (bisher)  \textbackslash{}
+Oeffnung                           Kreis d = 1.00 mm
+Abstand Pinhole -> Blende                    1.41 mm
+Omega\_theta (voll, Wasser)                 25.00 deg
+theta\_max laengs (Luft)                     34.0 deg
+Abstand zum Sensorkegel                      6.0 deg
+Etendue G                                 0.2066 mm²
+G * ell\_eff (Signal)                      0.1328 mm³
+Fuellgrad                                       0.26
+Sichtfeld am Strahl (halb, y x z)       8.0 x 8.0 mm
+Hoehe an der Gegenwand (halb)                14.3 mm
+Etendue auf Boden/Decke                         15 \%
+Reserve Strahlende                              1.72
+
+                                                      Schlitz (gewaehlt)
+Oeffnung                           Schlitz 2.41 x 1.29 mm (lang x breit)
+Abstand Pinhole -> Blende                                        4.00 mm
+Omega\_theta (voll, Wasser)                                     25.00 deg
+theta\_max laengs (Luft)                                         22.5 deg
+Abstand zum Sensorkegel                                         17.5 deg
+Etendue G                                                     0.1137 mm²
+G * ell\_eff (Signal)                                          0.1095 mm³
+Fuellgrad                                                           0.39
+Sichtfeld am Strahl (halb, y x z)                           6.1 x 3.9 mm
+Hoehe an der Gegenwand (halb)                                     6.7 mm
+Etendue auf Boden/Decke                                              0 \%
+Reserve Strahlende                                                  2.26
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{auslegungsfeld-der-kammer}{%
+\subsection{Auslegungsfeld der Kammer}\label{auslegungsfeld-der-kammer}}
+
+Die Außenmaße liegen fest; frei sind die Bohrung vor dem Detektor und
+der Durchmesser des Anregungsstrahls. Beide vergrößern das Signal und
+verschlechtern zugleich das Störlicht --- das Feld zeigt, wo sich beide
+Anforderungen noch schneiden.
+
+Alle drei Modi laufen durch denselben Blendenstapel; \texttt{gueltig}
+ist die Konjunktion ihrer Einzelurteile.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{114}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{feld} \PY{o}{=} \PY{n}{auslegungsfeld\PYZus{}kammer}\PY{p}{(}
+    \PY{n}{KAMMER}\PY{p}{,} \PY{n}{MODI}\PY{p}{,}
+    \PY{n}{omega\PYZus{}soll}\PY{o}{=}\PY{n}{OMEGA\PYZus{}SOLL}\PY{p}{,}
+    \PY{n}{d\PYZus{}min}\PY{o}{=}\PY{n}{D\PYZus{}MIN}\PY{p}{,}
+    \PY{n}{d\PYZus{}bohrung\PYZus{}bereich}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mf}{3.0}\PY{p}{,} \PY{l+m+mf}{14.2}\PY{p}{,} \PY{l+m+mf}{0.2}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{n}{d\PYZus{}strahl\PYZus{}bereich}\PY{o}{=}\PY{n}{Q\PYZus{}}\PY{p}{(}\PY{n}{np}\PY{o}{.}\PY{n}{arange}\PY{p}{(}\PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{6.05}\PY{p}{,} \PY{l+m+mf}{0.1}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,}
+    \PY{n}{theta\PYZus{}rest}\PY{o}{=}\PY{n}{NORM\PYZus{}KONVERGENZ\PYZus{}MAX}\PY{p}{,}
+\PY{p}{)}
+
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.9}\PY{p}{)}\PY{p}{)}
+\PY{n}{plot\PYZus{}feld}\PY{p}{(}
+    \PY{n}{feld}\PY{o}{.}\PY{n}{d\PYZus{}bohrung}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{d\PYZus{}strahl}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{v\PYZus{}streu}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{p}{,}
+    \PY{n}{x\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bohrung Port A \PYZdl{}d\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Bohrung\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{y\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahldurchmesser \PYZdl{}d\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Strahl\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{z\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Streuvolumen \PYZdl{}V\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Streu\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm\PYZdl{}\PYZca{}3\PYZdl{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{punkt}\PY{o}{=}\PY{p}{(}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+    \PY{n}{ax}\PY{o}{=}\PY{n}{ax}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{auslegungsfeld\PYZus{}messkammer.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+
+\PY{n}{KAMMERFELD\PYZus{}MASKEN} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}
+    \PY{p}{[}
+        \PY{p}{\PYZob{}}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n}{name}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{verworfen}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{n+nb}{int}\PY{p}{(}\PY{p}{(}\PY{o}{\PYZti{}}\PY{n}{maske}\PY{p}{)}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+         \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Anteil}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{p}{(}\PY{o}{\PYZti{}}\PY{n}{maske}\PY{p}{)}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{)}\PY{p}{\PYZcb{}}
+        \PY{k}{for} \PY{n}{name}\PY{p}{,} \PY{n}{maske} \PY{o+ow}{in} \PY{p}{(}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{kein Blendenpaar}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{ok\PYZus{}blenden}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ein Modus unzulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{ok\PYZus{}modi}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahlende im Sichtfeld}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{ok\PYZus{}strahlenden}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahl streift Boden/Decke}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{ok\PYZus{}wand}\PY{p}{)}\PY{p}{,}
+            \PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gesamt}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{p}{)}\PY{p}{,}
+        \PY{p}{)}
+    \PY{p}{]}
+\PY{p}{)}\PY{o}{.}\PY{n}{set\PYZus{}index}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Pruefung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Gitterpunkte: }\PY{l+s+si}{\PYZob{}}\PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{o}{.}\PY{n}{sum}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ von }\PY{l+s+si}{\PYZob{}}\PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{o}{.}\PY{n}{size}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ zulaessig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{KAMMERFELD\PYZus{}MASKEN}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_35_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+Gitterpunkte: 2856 von 2856 zulaessig
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{114}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+                            verworfen  Anteil
+Pruefung
+kein Blendenpaar                    0     0.0
+ein Modus unzulaessig               0     0.0
+Strahlende im Sichtfeld             0     0.0
+Strahl streift Boden/Decke          0     0.0
+gesamt                              0     0.0
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{115}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Zweites Blatt desselben Feldes. Die Etendue eignet sich dafuer NICHT}
+\PY{c+c1}{\PYZsh{} mehr: sobald die aktive Chipflaeche die detektorseitige Blende begrenzt,}
+\PY{c+c1}{\PYZsh{} haengt sie weder von der Bohrung noch vom Strahldurchmesser ab. Genau das}
+\PY{c+c1}{\PYZsh{} ist die Aussage \PYZhy{}\PYZhy{} gezeigt wird stattdessen die Reserve des Strahls auf}
+\PY{c+c1}{\PYZsh{} der schwarzen Wand (freie Wandhoehe / Fleckdurchmesser), die tatsaechlich}
+\PY{c+c1}{\PYZsh{} variiert.}
+\PY{n}{g} \PY{o}{=} \PY{n}{feld}\PY{o}{.}\PY{n}{G}\PY{o}{.}\PY{n}{magnitude}\PY{p}{[}\PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{p}{]}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Etendue ueber das ganze Feld: }\PY{l+s+si}{\PYZob{}}\PY{n}{g}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ bis }\PY{l+s+si}{\PYZob{}}\PY{n}{g}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{l+s+si}{:}\PY{l+s+s2}{.4f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{ mm\PYZca{}2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{allclose}\PY{p}{(}\PY{n}{g}\PY{p}{,} \PY{n}{g}\PY{o}{.}\PY{n}{flat}\PY{p}{[}\PY{l+m+mi}{0}\PY{p}{]}\PY{p}{)}\PY{p}{:}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  konstant \PYZhy{}\PYZhy{} der Chip begrenzt, nicht die Kammergeometrie.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  Mehr Bohrung oder mehr Bautiefe an Port A bringen nichts;}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{  nur ein anderer Sensor oder eine Sammeloptik helfen.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{fig}\PY{p}{,} \PY{n}{ax} \PY{o}{=} \PY{n}{plt}\PY{o}{.}\PY{n}{subplots}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{n}{figur\PYZus{}groesse}\PY{p}{(}\PY{n}{anteil}\PY{o}{=}\PY{l+m+mf}{0.9}\PY{p}{)}\PY{p}{)}
+\PY{n}{plot\PYZus{}feld}\PY{p}{(}
+    \PY{n}{feld}\PY{o}{.}\PY{n}{d\PYZus{}bohrung}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{d\PYZus{}strahl}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{reserve\PYZus{}wand}\PY{p}{,} \PY{n}{feld}\PY{o}{.}\PY{n}{gueltig}\PY{p}{,}
+    \PY{n}{x\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bohrung Port A \PYZdl{}d\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Bohrung\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{y\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Strahldurchmesser \PYZdl{}d\PYZus{}}\PY{l+s+s2}{\PYZbs{}}\PY{l+s+s2}{mathrm}\PY{l+s+si}{\PYZob{}Strahl\PYZcb{}}\PY{l+s+s2}{\PYZdl{} / mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{z\PYZus{}label}\PY{o}{=}\PY{l+s+sa}{r}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Reserve auf der Wand}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{punkt}\PY{o}{=}\PY{p}{(}\PY{n}{KAMMER}\PY{o}{.}\PY{n}{ports}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{A}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{o}{.}\PY{n}{bohrung\PYZus{}d}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{,} \PY{n}{D\PYZus{}STRAHL}\PY{o}{.}\PY{n}{m\PYZus{}as}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{mm}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}\PY{p}{)}\PY{p}{,}
+    \PY{n}{ax}\PY{o}{=}\PY{n}{ax}\PY{p}{,}
+\PY{p}{)}
+\PY{n}{fig}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{n}{AUSGABE} \PY{o}{/} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{auslegungsfeld\PYZus{}wand.pdf}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{bbox\PYZus{}inches}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tight}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Etendue ueber das ganze Feld: 0.2062 bis 0.2062 mm\^{}2
+  konstant -- der Chip begrenzt, nicht die Kammergeometrie.
+  Mehr Bohrung oder mehr Bautiefe an Port A bringen nichts;
+  nur ein anderer Sensor oder eine Sammeloptik helfen.
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{Messkammer_files/Messkammer_36_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{export-fuxfcr-die-arbeit}{%
+\subsection{Export für die Arbeit}\label{export-fuxfcr-die-arbeit}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{116}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{tabelle} \PY{o}{=} \PY{n}{auslegung}\PY{o}{.}\PY{n}{copy}\PY{p}{(}\PY{p}{)}
+\PY{n}{tabelle} \PY{o}{=} \PY{n}{tabelle}\PY{o}{.}\PY{n}{drop}\PY{p}{(}\PY{n}{columns}\PY{o}{=}\PY{p}{[}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{gueltig}\PY{l+s+s2}{\PYZdq{}}\PY{p}{]}\PY{p}{)}
+\PY{n}{tabelle}\PY{o}{.}\PY{n}{index}\PY{o}{.}\PY{n}{name} \PY{o}{=} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{omega\PYZus{}soll}\PY{l+s+s2}{\PYZdq{}}
+\PY{n}{tabelle} \PY{o}{=} \PY{n}{tabelle}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{p}{\PYZob{}}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{verhaeltnis}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[dimensionless]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d1}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{d2}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{L}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{theta\PYZus{}max}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[deg]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{G}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[mm**2]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{k}\PY{l+s+s2}{\PYZdq{}}\PY{p}{:} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pint[dimensionless]}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+\PY{p}{\PYZcb{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{nach\PYZus{}latex}\PY{p}{(}
+    \PY{n}{tabelle}\PY{p}{,}
+    \PY{n}{datei}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{blendenauslegung.tex}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{index\PYZus{}einheit}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{caption}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Blendenauslegung ueber das Normfenster nach ISO 7027\PYZhy{}1. }\PY{l+s+s2}{\PYZdq{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Bis \PYZdl{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{Omega\PYZus{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{theta }\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{approx 25\PYZca{}}\PY{l+s+se}{\PYZbs{}\PYZbs{}}\PY{l+s+s2}{circ\PYZdl{} sind gleiche Blenden optimal; }\PY{l+s+s2}{\PYZdq{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{darueber bindet der Sensorkegel und die Auslegung weicht auf }\PY{l+s+s2}{\PYZdq{}}
+            \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ungleiche Blenden aus.}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{tab:blendenauslegung}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,}
+    \PY{n}{sci\PYZus{}spalten}\PY{o}{=}\PY{p}{(}\PY{p}{)}\PY{p}{,}
+\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+\textbackslash{}begin\{table\}[htbp]
+\textbackslash{}caption\{Blendenauslegung ueber das Normfenster nach ISO 7027-1. Bis
+\$\textbackslash{}Omega\_\textbackslash{}theta \textbackslash{}approx 25\^{}\textbackslash{}circ\$ sind gleiche Blenden optimal; darueber bindet
+der Sensorkegel und die Auslegung weicht auf ungleiche Blenden aus.\}
+\textbackslash{}label\{tab:blendenauslegung\}
+\textbackslash{}begin\{tabular\}\{lrrrrrrr\}
+\textbackslash{}toprule
+\$\textbackslash{}Omega\_\textbackslash{}theta\$ in \textbackslash{}si\{\textbackslash{}degree\} \& \$d\_2/d\_1\$ \& \$d\_1\$ in \textbackslash{}si\{\textbackslash{}milli\textbackslash{}meter\} \& \$d\_2\$
+in \textbackslash{}si\{\textbackslash{}milli\textbackslash{}meter\} \& \$L\$ in \textbackslash{}si\{\textbackslash{}milli\textbackslash{}meter\} \& \$\textbackslash{}theta\_\textbackslash{}mathrm\{max\}\$ in
+\textbackslash{}si\{\textbackslash{}degree\} \& \$G\$ in \textbackslash{}si\{\textbackslash{}milli\textbackslash{}meter\textbackslash{}squared\} \& \$k\$ \textbackslash{}\textbackslash{}
+\textbackslash{}midrule
+20 \& 1.115 \& 0.9 \& 1.004 \& 1.795 \& 27.94 \& 0.1375 \& 0.1471 \textbackslash{}\textbackslash{}
+22 \& 1.115 \& 0.9 \& 1.004 \& 1.624 \& 30.38 \& 0.1638 \& 0.1751 \textbackslash{}\textbackslash{}
+24 \& 1.115 \& 0.9 \& 1.004 \& 1.48 \& 32.74 \& 0.1917 \& 0.205 \textbackslash{}\textbackslash{}
+25 \& 1.115 \& 0.9 \& 1.004 \& 1.417 \& 33.89 \& 0.2062 \& 0.2205 \textbackslash{}\textbackslash{}
+26 \& 1.115 \& 0.9 \& 1.004 \& 1.358 \& 35.02 \& 0.2211 \& 0.2364 \textbackslash{}\textbackslash{}
+28 \& 1.115 \& 0.9 \& 1.004 \& 1.253 \& 37.22 \& 0.2518 \& 0.2692 \textbackslash{}\textbackslash{}
+30 \& 1.115 \& 0.9 \& 1.004 \& 1.162 \& 39.33 \& 0.2836 \& 0.3033 \textbackslash{}\textbackslash{}
+\textbackslash{}bottomrule
+\textbackslash{}end\{tabular\}
+\textbackslash{}end\{table\}
+
+    \end{Verbatim}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
