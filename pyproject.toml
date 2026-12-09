@@ -2,6 +2,8 @@
 name = "thesis-daten-auswertung"
 version = "0.1.0"
 requires-python = ">=3.14"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 dependencies = [
     "iapws>=1.5.5",
     "jupyter-ruff>=0.3.1",
