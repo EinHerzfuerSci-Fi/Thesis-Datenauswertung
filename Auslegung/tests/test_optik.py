@@ -250,7 +250,7 @@ def test_fenster_transmission_ist_produkt_beider_grenzflaechen():
 
 
 def test_alter_auslegungslauf_wird_jetzt_als_fehler_erkannt():
-    """Regressionsschutz fuer den Befund aus Messkammer.ipynb Zelle 20.
+    """Regressionsschutz fuer den Befund aus Messkammer_NIR.ipynb, Abschnitt Blendenauslegung.
 
     Die alte Schleife meldete fuer d1 = 5 mm, d2 = 6 mm, L = 1.66 mm ein
     Durchsatzverhaeltnis k = 8.1 und einen Aequivalenzwinkel von 129 Grad.

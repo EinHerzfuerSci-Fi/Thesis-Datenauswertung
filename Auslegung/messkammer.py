@@ -58,8 +58,15 @@ Masken gefuehrt werden:
    Wand enden, ohne Boden oder Decke zu streifen
    (:func:`strahl_abschluss`).
 
+Auf Port C sitzen zwei Quellen, aber nur eine passt auf die Achse. Die
+NIR-LED ist normgebunden und bekommt sie; die blaue LED steht daneben
+und ist um einen **Kippwinkel** gegen die 90-Grad-Achse geneigt, damit
+ihr Strahl trotzdem durch das Streuvolumen laeuft
+(:func:`gekippter_strahl`, ``Modus.kippwinkel``).
+
 Die Registry kommt aus :mod:`einheiten`, die Optik aus
-:mod:`optische_auslegung`. Pruefungen liegen in tests/test_messkammer.py.
+:mod:`optische_auslegung`. Pruefungen liegen in tests/test_messkammer.py
+und tests/test_kippwinkel.py.
 """
 
 from __future__ import annotations
@@ -93,24 +100,29 @@ __all__ = [
     "Blende",
     "BodenDecke",
     "Detektorpfad",
+    "GekippterStrahl",
     "Kammer",
     "KammerFeld",
     "Modus",
     "Pfad",
     "Port",
     "Quantity",
+    "SichtfeldGegenwand",
     "StrahlSicht",
     "Ueberlapp",
     "auslegungsfeld_kammer",
     "boden_decke_sichtbar",
     "detektorpfad",
     "fenster_versatz",
+    "gekippter_strahl",
     "kegel_fussabdruck",
+    "kippwinkel_fuer_versatz",
     "kreisblende",
     "pfad",
     "schlitz_auslegen",
     "schlitzblende",
     "sichtfeld_abschluss",
+    "sichtfeld_gegenwand",
     "strahl_abschluss",
     "strahlende_sichtbar",
     "streuvolumen",
@@ -222,6 +234,12 @@ class Modus(NamedTuple):
         Truebungsmessung ist normgebunden.
     :param norm_winkel: Wenn ``True``, wird der Achswinkel gegen
         ``soll_winkel`` mit der ISO-Toleranz geprueft.
+    :param kippwinkel: Neigung der Quellenachse gegen die Achse ihres
+        Ports, **in Luft** gemessen -- also der Winkel, unter dem die
+        Quelle eingebaut wird. Null heisst: die Quelle sitzt auf der
+        Achse. Vorzeichen und Wirkung siehe :func:`gekippter_strahl`.
+    :param kippebene: Ebene, in der gekippt wird: ``"x"`` laengs der
+        Detektorachse, ``"z"`` in der Hoehe.
     """
 
     name: str
@@ -231,6 +249,8 @@ class Modus(NamedTuple):
     fenster: tuple[Quantity, Quantity] | None = None
     norm_winkel: bool = False
     detektor: str = "A"
+    kippwinkel: Quantity = Q_(0.0, "deg")
+    kippebene: str = "x"
 
 
 # =====================================================================
@@ -528,6 +548,7 @@ class Pfad(NamedTuple):
     ok_bautiefe: bool  # Blendenstapel passt hinter das Fenster
     gueltig: bool
     befund: str
+    kipp: GekippterStrahl | None = None  # nur bei gekippter Quelle belegt
 
 
 def pfad(
@@ -625,6 +646,24 @@ def pfad(
         kammer, blenden.d2, blenden.antwort.theta_max, d_strahl, "wand"
     )
 
+    # Gekippte Quelle: die Strahlenden liegen nicht mehr auf Hoehe des
+    # Streuvolumens, und der Streuwinkel weicht vom Sollwert ab. Beides
+    # kommt dann aus der Rechnung des gekippten Strahls.
+    kipp = None
+    if modus.kippwinkel.m_as("deg") != 0.0:
+        kipp = gekippter_strahl(
+            kammer,
+            modus.kippwinkel,
+            d_strahl,
+            blenden.d2,
+            blenden.antwort.theta_max,
+            ebene=modus.kippebene,
+            quelle=modus.quelle,
+            detektor=modus.detektor,
+        )
+        eintritt, wand = kipp.eintritt, kipp.wand
+        dtheta = dtheta + abs(kipp.streuwinkel - Q_(90.0, "deg"))
+
     norm = norm_pruefung(
         blenden.antwort,
         kammer.n_wasser,
@@ -654,6 +693,8 @@ def pfad(
         gruende.extend(
             s.befund for s in (eintritt, wand) if s.sichtbar
         )
+    if kipp is not None and not (kipp.ok_bohrung and kipp.ok_kammer):
+        gruende.append(kipp.befund)
     if not ok_bautiefe:
         gruende.append(
             f"Blendenstapel {blenden.L.to('mm').magnitude:.1f} mm passt nicht in "
@@ -687,6 +728,7 @@ def pfad(
         ok_bautiefe=ok_bautiefe,
         gueltig=gueltig,
         befund=befund,
+        kipp=kipp,
     )
 
 
@@ -706,6 +748,7 @@ def strahlende_sichtbar(
     theta_max_luft: Quantity,
     d_strahl_ende: Quantity,
     stelle: str,
+    versatz_x: Quantity | None = None,
 ) -> StrahlSicht:
     """Prueft, ob ein beleuchtetes Strahlende im Empfangskegel liegt.
 
@@ -732,10 +775,16 @@ def strahlende_sichtbar(
     :param d_strahl_ende: Durchmesser des Strahls an dieser Stelle.
     :param stelle: ``"eintritt"`` fuer das Fenster von Port C,
         ``"wand"`` fuer den Strahlfleck auf der Wand gegenueber.
+    :param versatz_x: Verschiebung des Flecks laengs der Detektorachse,
+        positiv vom Detektor weg. Null beim Strahl auf der Achse; ein
+        gekippter Strahl (:func:`gekippter_strahl`) trifft Fenster und
+        Wand neben der Hoehe des Streuvolumens. ``d_strahl_ende`` ist
+        dann die Ausdehnung des Flecks laengs x.
     :return: :class:`StrahlSicht`.
     """
     theta_wasser = snells_gesetz(theta_max_luft, N_LUFT, kammer.n_wasser)
     r_fleck = d_strahl_ende / 2.0
+    dx_fleck = Q_(0.0, "mm") if versatz_x is None else versatz_x
 
     if stelle == "eintritt":
         abstand = kammer.weg("C")
@@ -746,7 +795,9 @@ def strahlende_sichtbar(
 
     # Der Fleck liegt in x auf Hoehe des Streuvolumens; sein aeusserster
     # Rand liegt r_fleck weiter, wo der Kegel schon breiter ist.
-    x_fleck = kammer.weg("A") + r_fleck
+    # Naeher als das Fenster von Port A kann er nicht liegen; dort hat der
+    # Kegel noch den Radius der Blende.
+    x_fleck = max(kammer.weg("A") + dx_fleck + r_fleck, Q_(0.0, "mm"))
     kegel_r = d_blende / 2.0 + x_fleck * np.tan(theta_wasser.m_as("rad"))
 
     reserve = float((abstand / kegel_r).to("dimensionless").magnitude)
@@ -771,6 +822,367 @@ def strahlende_sichtbar(
     return StrahlSicht(
         abstand.to("mm"), kegel_r.to("mm"), reserve, sichtbar, befund
     )
+
+
+# =====================================================================
+# Gekippte Quelle: zweite LED neben der Achse von Port C
+# =====================================================================
+
+
+class GekippterStrahl(NamedTuple):
+    """Ergebnis von :func:`gekippter_strahl`.
+
+    Alle Versaetze sind Abstaende der Strahlachse von der Achse des
+    Ports, gemessen in der Kippebene und parallel zur Scheibe.
+    """
+
+    kippwinkel_luft: Quantity  # Einbauwinkel, mit Vorzeichen
+    kippwinkel_wasser: Quantity  # nach der Brechung, mit Vorzeichen
+    ebene: str  # "x" oder "z"
+    streuwinkel: Quantity  # tatsaechlicher Streuwinkel zum Detektor
+    richtung: tuple[float, float, float]  # Strahlrichtung im Wasser (x, y, z)
+    weg_wasser: Quantity  # Fenster -> Streuvolumen entlang des Strahls
+    versatz_fenster_innen: Quantity  # an der Wasserseite der Scheibe
+    versatz_fenster_aussen: Quantity  # an der Luftseite der Scheibe
+    versatz_quelle: Quantity | None  # in der Quellenebene
+    versatz_wand: Quantity  # Strahlfleck auf der Wand, zur Gegenseite
+    d_fleck_wand: Quantity  # Fleck auf der Wand, laengs der Kippebene
+    eintritt: StrahlSicht  # Eintrittsfleck im Sichtfeld?
+    wand: StrahlSicht  # Strahlfleck auf der Wand im Sichtfeld?
+    reserve_bohrung: float  # Bohrungsradius / aeusserster Strahlrand
+    reserve_kammer: float  # freie Wand / aeusserster Rand, kleinster Wert
+    abstand_frei: Quantity | None  # ab hier passen zwei Rohre nebeneinander
+    laenge_frei: Quantity | None  # freie Rohrlaenge bis zur Quellenebene
+    reserve_einbau: float | None  # Abstand der Quellenebene / abstand_frei
+
+    ok_bohrung: bool  # Strahl passt durch die Bohrung des Ports
+    ok_kammer: bool  # Strahl endet auf der Wand, streift nichts
+    ok_strahlenden: bool  # kein beleuchtetes Ende im Sichtfeld
+    ok_einbau: bool  # Rohre kommen vor der Quellenebene frei
+    gueltig: bool
+    befund: str
+
+
+def gekippter_strahl(
+    kammer: Kammer,
+    kippwinkel: Quantity,
+    d_strahl: Quantity,
+    d_blende: Quantity,
+    theta_max_luft: Quantity,
+    ebene: str = "x",
+    theta_rest: Quantity | None = None,
+    abstand_quelle: Quantity | None = None,
+    d_rohr_achse: Quantity | None = None,
+    d_rohr_kipp: Quantity | None = None,
+    quelle: str = "C",
+    detektor: str = "A",
+) -> GekippterStrahl:
+    r"""Rechnet einen Strahl, der gegen die 90-Grad-Achse gekippt ist.
+
+    Auf Port C sitzen zwei LEDs, auf die Achse passt nur eine. Die
+    zweite steht daneben und zielt schraeg durch die Scheibe auf das
+    Streuvolumen. ``kippwinkel`` ist der Winkel, unter dem sie
+    **eingebaut** wird -- gegen die Achse des Ports, in Luft. Die ebene
+    Scheibe bricht den Strahl zum Lot hin; im Wasser bleibt davon
+
+        alpha_w = arcsin(sin(alpha) / n_Wasser)
+
+    Die Scheibe selbst aendert den Winkel im Wasser nicht, sie versetzt
+    den Strahl nur seitlich. Rueckwaerts vom Streuvolumen gerechnet
+    liegt die Strahlachse deshalb neben der Achse des Ports::
+
+        Wasserseite der Scheibe:  e_i = w tan(alpha_w)
+        Luftseite der Scheibe:    e_a = e_i + t tan(alpha_Scheibe)
+        Quellenebene:             e_q = e_a + l tan(alpha)
+
+    mit dem Wasserweg ``w``, der Scheibendicke ``t`` und dem Abstand
+    ``l`` der Quellenebene von der Scheibe. Auf der Wand gegenueber
+    landet der Fleck um ``w_Wand tan(alpha_w)`` zur anderen Seite.
+
+    **Kippebene und Vorzeichen.** Koordinaten wie in
+    :func:`detektorpfad`: x laengs der Detektorachse vom Fenster des
+    Detektors weg, y laengs der Achse von Port C zur Wand, z in der
+    Hoehe.
+
+    * ``ebene="x"``: gekippt wird in der Ebene der beiden optischen
+      Achsen. Positiv heisst, die Quelle sitzt **zum Detektor hin**
+      versetzt; der Strahl laeuft dann vom Detektor weg, und der
+      Streuwinkel wird ``90 Grad + alpha_w`` (Rueckwaertsseite). Negativ
+      gibt ``90 Grad - alpha_w`` (Vorwaertsseite).
+    * ``ebene="z"``: gekippt wird in der Hoehe. Der Strahl bleibt
+      senkrecht zur Detektorachse, der Streuwinkel **bleibt 90 Grad**.
+      Dafuer laeuft der Strahl auf Boden oder Decke zu, und die Kammer
+      ist flach.
+
+    Geprueft wird, was die Geometrie hergeben muss:
+
+    1. **Bohrung.** Der Strahl muss an der Luftseite der Scheibe noch
+       ganz in der Bohrung des Ports liegen. Schraeg geschnitten ist er
+       dort ``d / cos(alpha)`` breit.
+    2. **Kammer.** Eintritts- und Wandfleck muessen ganz auf Scheibe
+       bzw. Wand liegen, ohne Seitenwand, Boden oder Decke zu streifen
+       -- die Entsprechung zu :func:`strahl_abschluss`.
+    3. **Strahlenden.** Keiner der beiden Flecken darf im Empfangskegel
+       liegen (:func:`strahlende_sichtbar`). Durch die Kippung in x
+       rueckt ein Fleck zum Detektor hin, wo der Kegel schmal ist, der
+       andere von ihm weg, wo er breit ist. Eine Kippung in z laesst
+       beide auf Hoehe des Streuvolumens; ihr Versatz in der Hoehe wird
+       nicht angerechnet, das ist konservativ.
+    4. **Einbau.** Nahe der Scheibe liegen die beiden Strahlen so dicht
+       beieinander, dass zwei getrennte Rohre nicht nebeneinander
+       passen. Sie laufen mit ``tan(alpha)`` auseinander; ab
+
+           z_frei = (D_Achse/2 + D_Kipp / (2 cos alpha) - e_a) / tan(alpha)
+
+       hinter der Scheibe sind beide Rohre frei. Davor brauchen sie
+       einen gemeinsamen Block mit zwei Bohrungen. ``ok_einbau``
+       verlangt, dass ``z_frei`` vor der Quellenebene liegt.
+
+    Nicht enthalten: der Fresnel-Reflex an der schraeg getroffenen
+    Scheibe und der Spiegelreflex des schraegen Strahls an der Wand.
+
+    :param kammer: Die Kammer.
+    :param kippwinkel: Einbauwinkel der Quelle gegen die Achse des
+        Ports, in Luft. Vorzeichen siehe oben.
+    :param d_strahl: Strahldurchmesser senkrecht zur Strahlachse, am
+        Eintritt in die Kammer.
+    :param d_blende: Durchmesser der kammerseitigen Detektorblende.
+    :param theta_max_luft: Randstrahlwinkel des Detektorpfads in Luft.
+    :param ebene: ``"x"`` oder ``"z"``.
+    :param theta_rest: Restaufweitung des Strahls als Halbwinkel im
+        Wasser; ``None`` rechnet einen parallelen Strahl.
+    :param abstand_quelle: Abstand der Quellenebene von der Luftseite
+        der Scheibe, laengs der Portachse. Ohne Angabe entfallen
+        ``versatz_quelle`` und die Einbaupruefung.
+    :param d_rohr_achse: Aussendurchmesser des Rohrs auf der Achse.
+    :param d_rohr_kipp: Aussendurchmesser des gekippten Rohrs.
+    :param quelle: Portname der Quelle. Gerechnet wird nur Port C.
+    :param detektor: Portname des Detektors.
+    :return: :class:`GekippterStrahl`.
+    :raises ValueError: Bei unbekannter Ebene oder einem anderen Port.
+    """
+    if ebene not in ("x", "z"):
+        raise ValueError(f"Unbekannte Kippebene {ebene!r}, erlaubt sind 'x' und 'z'")
+    if quelle != "C":
+        raise ValueError(
+            f"Der gekippte Strahl ist nur fuer Port C gerechnet, nicht fuer {quelle!r}"
+        )
+
+    port = kammer.ports[quelle]
+    alpha = kippwinkel.to("deg")
+    betrag = abs(alpha)
+    seite = 1.0 if alpha.magnitude >= 0.0 else -1.0
+    alpha_w = snells_gesetz(betrag, N_LUFT, kammer.n_wasser)
+    alpha_f = snells_gesetz(betrag, N_LUFT, kammer.n_fenster)
+    tan_l = np.tan(betrag.m_as("rad"))
+    tan_w = np.tan(alpha_w.m_as("rad"))
+    tan_f = np.tan(alpha_f.m_as("rad"))
+    cos_l = np.cos(betrag.m_as("rad"))
+    cos_w = np.cos(alpha_w.m_as("rad"))
+
+    w_ein = kammer.weg(quelle)
+    w_wand = kammer.weg_wand
+
+    e_innen = (w_ein * tan_w).to("mm")
+    e_aussen = (e_innen + port.t_fenster * tan_f).to("mm")
+    e_wand = (w_wand * tan_w).to("mm")
+    e_quelle = (
+        None if abstand_quelle is None else (e_aussen + abstand_quelle * tan_l).to("mm")
+    )
+
+    # Strahldurchmesser entlang des Wegs; die Flecken auf Scheibe und
+    # Wand sind schraeg geschnitten und in der Kippebene laenger.
+    rest = Q_(0.0, "deg") if theta_rest is None else theta_rest
+    d_wand = kegel_fussabdruck(d_strahl, (w_ein + w_wand) / cos_w, rest)
+    a_ein = (d_strahl / 2.0 / cos_w).to("mm")
+    a_wand = (d_wand / 2.0 / cos_w).to("mm")
+
+    if ebene == "x":
+        streuwinkel = Q_(90.0, "deg") + seite * alpha_w
+        richtung = (seite * float(np.sin(alpha_w.m_as("rad"))), float(cos_w), 0.0)
+        # Der Eintrittsfleck rueckt zur Seite der Quelle, der Wandfleck
+        # zur Gegenseite.
+        dx_ein, dx_wand = -seite * e_innen, seite * e_wand
+        sicht_ein, sicht_wand = 2.0 * a_ein, 2.0 * a_wand
+        frei_ein = kammer.weg("A") if seite > 0 else kammer.weg("B")
+        frei_wand = kammer.weg("B") if seite > 0 else kammer.weg("A")
+        quer = min(
+            (kammer.hoehe / 2.0) / (d_strahl / 2.0),
+            (kammer.hoehe / 2.0) / (d_wand / 2.0),
+        )
+    else:
+        streuwinkel = Q_(90.0, "deg")
+        richtung = (0.0, float(cos_w), -seite * float(np.sin(alpha_w.m_as("rad"))))
+        dx_ein = dx_wand = Q_(0.0, "mm")
+        sicht_ein, sicht_wand = d_strahl, d_wand
+        frei_ein = frei_wand = kammer.hoehe / 2.0
+        seitlich = min(kammer.weg("A"), kammer.weg("B"))
+        quer = min(seitlich / (d_strahl / 2.0), seitlich / (d_wand / 2.0))
+
+    eintritt = strahlende_sichtbar(
+        kammer, d_blende, theta_max_luft, sicht_ein, "eintritt", versatz_x=dx_ein
+    )
+    wand = strahlende_sichtbar(
+        kammer, d_blende, theta_max_luft, sicht_wand, "wand", versatz_x=dx_wand
+    )
+
+    reserve_bohrung = float(
+        ((port.bohrung_d / 2.0) / (e_aussen + d_strahl / 2.0 / cos_l))
+        .to("dimensionless")
+        .magnitude
+    )
+    reserve_kammer = float(
+        min(
+            (frei_ein / (e_innen + a_ein)).to("dimensionless").magnitude,
+            (frei_wand / (e_wand + a_wand)).to("dimensionless").magnitude,
+            quer.to("dimensionless").magnitude,
+        )
+    )
+
+    abstand_frei = None
+    laenge_frei = None
+    reserve_einbau = None
+    if d_rohr_achse is not None and d_rohr_kipp is not None:
+        if betrag.magnitude == 0.0:
+            abstand_frei = Q_(np.inf, "mm")
+        else:
+            luecke = d_rohr_achse / 2.0 + d_rohr_kipp / 2.0 / cos_l - e_aussen
+            abstand_frei = Q_(max(float((luecke / tan_l).m_as("mm")), 0.0), "mm")
+        if abstand_quelle is not None:
+            laenge_frei = (abstand_quelle - abstand_frei).to("mm")
+            # Frei schon an der Scheibe: beliebig viel Reserve.
+            reserve_einbau = (
+                float("inf")
+                if abstand_frei.magnitude == 0.0
+                else float(abstand_quelle.m_as("mm") / abstand_frei.magnitude)
+            )
+
+    ok_bohrung = reserve_bohrung >= 1.0
+    ok_kammer = reserve_kammer >= 1.0
+    ok_strahlenden = not (eintritt.sichtbar or wand.sichtbar)
+    ok_einbau = reserve_einbau is None or reserve_einbau > 1.0
+    gueltig = ok_bohrung and ok_kammer and ok_strahlenden and ok_einbau
+
+    gruende = []
+    if not ok_bohrung:
+        gruende.append(
+            f"Strahl passt nicht durch die Bohrung von Port {quelle}: Achse "
+            f"{e_aussen.magnitude:.2f} mm neben der Mitte, Bohrung "
+            f"{port.bohrung_d.to('mm').magnitude:.1f} mm (Reserve {reserve_bohrung:.2f})"
+        )
+    if not ok_kammer:
+        gruende.append(
+            f"Strahl streift die Kammer (Reserve {reserve_kammer:.2f}): "
+            f"Wandfleck {e_wand.magnitude:.2f} mm neben der Achse"
+        )
+    if not ok_strahlenden:
+        gruende.extend(s.befund for s in (eintritt, wand) if s.sichtbar)
+    if not ok_einbau:
+        gruende.append(
+            f"Rohre kommen erst {abstand_frei.magnitude:.1f} mm hinter der Scheibe "
+            f"frei, die Quellenebene liegt bei "
+            f"{abstand_quelle.to('mm').magnitude:.1f} mm"
+        )
+
+    kopf = (
+        f"Kippung {alpha.magnitude:+.1f} deg in {ebene} "
+        f"({alpha_w.m_as('deg'):.1f} deg im Wasser), Streuwinkel "
+        f"{streuwinkel.to('deg').magnitude:.1f} deg"
+    )
+    if gueltig:
+        befund = (
+            f"{kopf}: zulaessig. Strahlachse {e_aussen.magnitude:.2f} mm neben der "
+            f"Portmitte, Reserve Bohrung {reserve_bohrung:.2f}, Strahlenden "
+            f"{min(eintritt.reserve, wand.reserve):.2f}."
+        )
+    else:
+        befund = f"{kopf}: " + "; ".join(gruende) + "."
+
+    return GekippterStrahl(
+        kippwinkel_luft=alpha,
+        kippwinkel_wasser=(seite * alpha_w).to("deg"),
+        ebene=ebene,
+        streuwinkel=streuwinkel.to("deg"),
+        richtung=richtung,
+        weg_wasser=(w_ein / cos_w).to("mm"),
+        versatz_fenster_innen=e_innen,
+        versatz_fenster_aussen=e_aussen,
+        versatz_quelle=e_quelle,
+        versatz_wand=e_wand,
+        d_fleck_wand=(2.0 * a_wand).to("mm"),
+        eintritt=eintritt,
+        wand=wand,
+        reserve_bohrung=reserve_bohrung,
+        reserve_kammer=reserve_kammer,
+        abstand_frei=abstand_frei,
+        laenge_frei=laenge_frei,
+        reserve_einbau=reserve_einbau,
+        ok_bohrung=ok_bohrung,
+        ok_kammer=ok_kammer,
+        ok_strahlenden=ok_strahlenden,
+        ok_einbau=ok_einbau,
+        gueltig=gueltig,
+        befund=befund,
+    )
+
+
+def kippwinkel_fuer_versatz(
+    kammer: Kammer,
+    versatz: Quantity,
+    abstand_quelle: Quantity,
+    quelle: str = "C",
+) -> Quantity:
+    r"""Einbauwinkel, bei dem die Quelle um ``versatz`` neben der Portachse sitzt.
+
+    Die Umkehrung von :func:`gekippter_strahl`: dort folgt die Lage der
+    Quelle aus dem Winkel, hier der Winkel aus der Lage. Gebraucht, wenn
+    die Mechanik den Platz der zweiten LED vorgibt -- etwa eine
+    Blendenplatte mit zwei Oeffnungen -- und der Strahl trotzdem durch
+    das Streuvolumen laufen soll. Geloest wird
+
+        w tan(alpha_w) + t tan(alpha_Scheibe) + l tan(alpha) = versatz
+
+    nach dem Einbauwinkel ``alpha`` in Luft. Die linke Seite waechst
+    monoton mit ``alpha``, die Loesung ist also eindeutig.
+
+    :param kammer: Die Kammer.
+    :param versatz: Seitlicher Abstand der Quelle von der Achse des
+        Ports. Das Vorzeichen geht auf den Winkel ueber.
+    :param abstand_quelle: Abstand der Quellenebene von der Luftseite
+        der Scheibe. Null heisst: die Quelle sitzt direkt an der Scheibe.
+    :param quelle: Portname der Quelle.
+    :return: Kippwinkel in Luft, mit dem Vorzeichen von ``versatz``.
+    :raises ValueError: Wenn kein Winkel unter 89 Grad den Versatz
+        erreicht.
+    """
+    from scipy.optimize import brentq
+
+    port = kammer.ports[quelle]
+    e = abs(versatz.m_as("mm"))
+    if e == 0.0:
+        return Q_(0.0, "deg")
+    w = kammer.weg(quelle).m_as("mm")
+    t = port.t_fenster.m_as("mm")
+    l_q = abstand_quelle.m_as("mm")
+
+    def _rest(alpha: float) -> float:
+        sin_a = np.sin(alpha)
+        return (
+            w * np.tan(np.arcsin(sin_a / kammer.n_wasser))
+            + t * np.tan(np.arcsin(sin_a / kammer.n_fenster))
+            + l_q * np.tan(alpha)
+            - e
+        )
+
+    grenze = np.radians(89.0)
+    if _rest(grenze) < 0.0:
+        raise ValueError(
+            f"Versatz {e:.1f} mm ist bei {l_q:.1f} mm Abstand mit keinem "
+            f"Kippwinkel erreichbar"
+        )
+    alpha = brentq(_rest, 0.0, grenze, xtol=1e-12)
+    vorzeichen = 1.0 if versatz.magnitude > 0.0 else -1.0
+    return Q_(vorzeichen * float(np.degrees(alpha)), "deg")
 
 
 # =====================================================================
@@ -1139,6 +1551,7 @@ def detektorpfad(
     theta_hca: Quantity = THETA_HCA,
     m: int = 2**19,
     seed: int = 0,
+    strahl_richtung: tuple[float, float, float] | None = None,
 ) -> Detektorpfad:
     r"""Verfolgt den Detektorpfad durch Blende, Scheibe und Wasser.
 
@@ -1171,6 +1584,13 @@ def detektorpfad(
     :param theta_hca: Halber Kegelwinkel des Sensors.
     :param m: Stichprobenumfang.
     :param seed: Startwert der Sobol-Verwuerfelung.
+    :param strahl_richtung: Richtung des Anregungsstrahls im Wasser als
+        ``(x, y, z)``; ``None`` ist der Strahl auf der Achse von Port C,
+        also ``(0, 1, 0)``. Ein gekippter Strahl liefert sie als
+        ``GekippterStrahl.richtung``. Der Strahl laeuft in jedem Fall
+        durch das Streuvolumen; ``y_sichtfeld``, ``z_sichtfeld`` und
+        ``reserve_strahlende`` beziehen sich weiter auf die Ebene des
+        ungekippten Strahls.
     :return: :class:`Detektorpfad`.
     """
     from scipy.stats import qmc
@@ -1215,10 +1635,22 @@ def detektorpfad(
     z0 = sz[durch] + t * tan_p * s
     dx, dy, dz = cos_w, sin_w * c, sin_w * s
 
-    # Sehne durch den Strahlzylinder (x - w)^2 + z^2 <= rb^2 (laengs y)
-    A = dx**2 + dz**2
-    B = 2.0 * (-w * dx + z0 * dz)
-    C = w**2 + z0**2 - rb**2
+    if strahl_richtung is None:
+        # Sehne durch den Strahlzylinder (x - w)^2 + z^2 <= rb^2 (laengs y)
+        A = dx**2 + dz**2
+        B = 2.0 * (-w * dx + z0 * dz)
+        C = w**2 + z0**2 - rb**2
+    else:
+        # Zylinder um eine beliebige Achse durch das Streuvolumen (w, 0, 0):
+        # gezaehlt wird nur der Anteil senkrecht zur Strahlrichtung.
+        ax_x, ax_y, ax_z = np.asarray(strahl_richtung, dtype=float) / np.linalg.norm(
+            strahl_richtung
+        )
+        laengs_d = dx * ax_x + dy * ax_y + dz * ax_z
+        laengs_m = -w * ax_x + y0 * ax_y + z0 * ax_z
+        A = 1.0 - laengs_d**2
+        B = 2.0 * ((-w * dx + y0 * dy + z0 * dz) - laengs_m * laengs_d)
+        C = w**2 + y0**2 + z0**2 - laengs_m**2 - rb**2
     disc = B**2 - 4.0 * A * C
     sehne = np.where(disc > 0.0, np.sqrt(np.maximum(disc, 0.0)) / A, 0.0)
     gew = dG[durch]
@@ -1254,4 +1686,126 @@ def detektorpfad(
         ok_bohrung=bool(ausdehnung <= port.bohrung_d.m_as("mm") / 2.0),
         ok_d_min=True if d_min is None else bool(schmal >= d_min.m_as("mm")),
         ok_sensorkegel=bool(th_max <= theta_hca),
+    )
+
+
+# =====================================================================
+# 0-Grad-Pfad: was der Detektor von der Wand gegenueber sieht
+# =====================================================================
+
+
+class SichtfeldGegenwand(NamedTuple):
+    """Ergebnis von :func:`sichtfeld_gegenwand`."""
+
+    y_halb: Quantity  # halbe Ausdehnung laengs der Achse von Port C
+    z_halb: Quantity  # halbe Ausdehnung in der Hoehe
+    d_bohrung: Quantity  # Bohrung des Ports gegenueber
+    anteil_sichtfeld: float  # Anteil des Sichtfelds, den die Bohrung fuellt
+    anteil_bohrung: float  # Anteil der Bohrung, der im Sichtfeld liegt
+    bohrung_ganz_sichtbar: bool
+    befund: str
+
+
+def sichtfeld_gegenwand(
+    kammer: Kammer,
+    blende: Blende,
+    d_pinhole: Quantity,
+    detektor: str = "A",
+    gegenueber: str = "B",
+    n: int = 2001,
+) -> SichtfeldGegenwand:
+    r"""Sichtfeld des Detektors auf der Wand gegenueber und die Bohrung darin.
+
+    Beim 0-Grad-Pfad sitzt die Quelle dem Detektor gegenueber: er sieht
+    nicht quer auf einen Strahl, sondern direkt in die Bohrung von
+    Port B. Massgeblich ist dann, wie sich das Sichtfeld und diese
+    Bohrung ueberdecken.
+
+    Den Rand des Sichtfelds legt in jeder Richtung der aeusserste Strahl
+    fest: vom einen Rand des Pinholes ueber den gegenueberliegenden Rand
+    der Blende, durch Scheibe und Wasser bis zur Wand::
+
+        tan(theta) = (a + r_Pinhole) / L
+        halb = a + t tan(theta_Scheibe) + breite tan(theta_Wasser)
+
+    mit der halben Blendenausdehnung ``a`` in dieser Richtung. Das ist
+    dieselbe Rechnung wie in :func:`boden_decke_sichtbar`, hier fuer
+    beide Richtungen. Bei der Kreisblende ist das Sichtfeld ein Kreis,
+    beim Schlitz naeherungsweise ein Rechteck.
+
+    Zwei Anteile fallen daraus:
+
+    * ``anteil_sichtfeld`` -- wieviel des Sichtfelds die Bohrung fuellt.
+      Der Rest ist Wand um die Bohrung; sie muss dunkel sein, wird aber
+      vom Streulicht der anderen Modi beleuchtet.
+    * ``anteil_bohrung`` -- wieviel der Bohrung der Detektor ueberhaupt
+      sieht. Was ausserhalb liegt, traegt zum direkten Signal nichts bei.
+
+    Beide gelten fuer die Flaeche, nicht fuer die Etendue: das Sichtfeld
+    ist zum Rand hin schwaecher gewichtet. Als Groessenordnung reicht
+    das; die Radiometrie des 0-Grad-Pfads ist nicht ausgelegt.
+
+    :param kammer: Die Kammer.
+    :param blende: Kammerseitige Blende des Detektors.
+    :param d_pinhole: Durchmesser des Pinholes.
+    :param detektor: Portname des Detektors.
+    :param gegenueber: Portname der Quelle gegenueber.
+    :param n: Stuetzstellen des Flaechenintegrals beim Schlitz.
+    :return: :class:`SichtfeldGegenwand`.
+    """
+    port = kammer.ports[detektor]
+    r1 = d_pinhole / 2.0
+
+    def _halb(a: Quantity) -> Quantity:
+        theta = Q_(
+            float(np.arctan(((a + r1) / blende.L).to("dimensionless").magnitude)), "rad"
+        )
+        theta_f = snells_gesetz(theta, N_LUFT, kammer.n_fenster)
+        theta_w = snells_gesetz(theta, N_LUFT, kammer.n_wasser)
+        return (
+            a
+            + port.t_fenster * np.tan(theta_f.m_as("rad"))
+            + kammer.breite * np.tan(theta_w.m_as("rad"))
+        ).to("mm")
+
+    y_halb = _halb(blende.halb_y)
+    z_halb = _halb(blende.z_halb)
+    d_bohrung = kammer.ports[gegenueber].bohrung_d.to("mm")
+    r_b = d_bohrung.magnitude / 2.0
+    y, z = y_halb.magnitude, z_halb.magnitude
+
+    if blende.form == "kreis":
+        a_sicht = np.pi * y**2
+        a_schnitt = np.pi * min(r_b, y) ** 2
+    else:
+        # Kreis geschnitten mit dem Rechteck 2y x 2z, streifenweise laengs y.
+        grenze = min(r_b, y)
+        ys = np.linspace(-grenze, grenze, n)
+        halbsehne = np.sqrt(np.maximum(r_b**2 - ys**2, 0.0))
+        a_sicht = 4.0 * y * z
+        a_schnitt = float(np.trapezoid(2.0 * np.minimum(halbsehne, z), ys))
+
+    anteil_sichtfeld = float(a_schnitt / a_sicht)
+    anteil_bohrung = float(a_schnitt / (np.pi * r_b**2))
+    ganz = bool(np.isclose(anteil_bohrung, 1.0, atol=1e-4))
+
+    if ganz:
+        befund = (
+            f"Bohrung von Port {gegenueber} liegt ganz im Sichtfeld und fuellt "
+            f"{100 * anteil_sichtfeld:.0f} % davon; der Rest ist Wand."
+        )
+    else:
+        befund = (
+            f"Sichtfeld schneidet die Bohrung von Port {gegenueber}: der Detektor "
+            f"sieht {100 * anteil_bohrung:.0f} % ihrer Flaeche, sie fuellt "
+            f"{100 * anteil_sichtfeld:.0f} % des Sichtfelds."
+        )
+    return SichtfeldGegenwand(
+        y_halb=y_halb,
+        z_halb=z_halb,
+        d_bohrung=d_bohrung,
+        anteil_sichtfeld=anteil_sichtfeld,
+        anteil_bohrung=anteil_bohrung,
+        bohrung_ganz_sichtbar=ganz,
+        befund=befund,
     )

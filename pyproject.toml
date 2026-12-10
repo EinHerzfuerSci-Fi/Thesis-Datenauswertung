@@ -44,6 +44,7 @@ ignore = ["E501"]
 known-first-party = [
     "darstellung",
     "einheiten",
+    "kammer_konfiguration",
     "messkammer",
     "optische_auslegung",
     "signalbudget",

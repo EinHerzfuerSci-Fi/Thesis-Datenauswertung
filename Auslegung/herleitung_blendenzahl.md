@@ -160,7 +160,7 @@ $$
 
 ## 6. Zahlenbeispiel
 
-Werte aus `Messkammer.ipynb`: Strahl $2a = 2{,}5$ mm, Spiel $s = 0{,}25$ mm (also $2r = 3{,}0$ mm), Rohr 6 mm, Restaufweitung $1{,}5°$ im Wasser bzw. $2{,}0°$ in Luft.
+Werte aus `Messkammer_NIR.ipynb`: Strahl $2a = 2{,}5$ mm, Spiel $s = 0{,}25$ mm (also $2r = 3{,}0$ mm), Rohr 6 mm, Restaufweitung $1{,}5°$ im Wasser bzw. $2{,}0°$ in Luft.
 
 - Stapellänge: $L = 2{,}5\ \mathrm{mm} / \tan 2{,}0° = 71{,}6$ mm.
 - Mit $n = 6$ liegen die Blenden bei $0 / 14{,}3 / 28{,}6 / 43{,}0 / 57{,}3 / 71{,}6$ mm, die Lochdurchmesser sind $2{,}5 / 3{,}0 / 3{,}0 / 3{,}0 / 3{,}0 / 2{,}5$ mm.

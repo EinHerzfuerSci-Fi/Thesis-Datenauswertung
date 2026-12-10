@@ -20,6 +20,7 @@ from messkammer import (
     pfad,
     schlitz_auslegen,
     schlitzblende,
+    sichtfeld_gegenwand,
     winkelantwort_laengs,
 )
 from optische_auslegung import (
@@ -194,3 +195,51 @@ def test_hoehere_kammer_haelt_boden_und_decke_frei(kammer):
     assert not bd.sichtbar
     assert bd.reserve > 1.0
     assert np.isfinite(bd.reserve)
+
+
+# ---------------------------------------------------------------------
+# 0-Grad-Pfad: Sichtfeld auf der Wand gegenueber
+# ---------------------------------------------------------------------
+
+
+def test_sichtfeld_an_der_gegenwand_stimmt_mit_boden_und_decke(kammer, heute):
+    """Dieselbe Randstrahlrechnung, einmal je Richtung."""
+    s = sichtfeld_gegenwand(kammer, heute, D_PINHOLE_TCS3448)
+    _, th_max = winkelantwort_laengs(heute, D_PINHOLE_TCS3448)
+    bd = boden_decke_sichtbar(kammer, heute.halb_y, th_max)
+    assert s.z_halb.m_as("mm") == pytest.approx(bd.z_wand.m_as("mm"))
+    assert s.y_halb.m_as("mm") == pytest.approx(s.z_halb.m_as("mm"))
+
+
+def test_kreisblende_sieht_die_bohrung_ganz_und_viel_wand(kammer, heute):
+    s = sichtfeld_gegenwand(kammer, heute, D_PINHOLE_TCS3448)
+    assert s.bohrung_ganz_sichtbar
+    assert s.anteil_bohrung == pytest.approx(1.0)
+    r_b = s.d_bohrung.m_as("mm") / 2.0
+    assert s.anteil_sichtfeld == pytest.approx((r_b / s.y_halb.m_as("mm")) ** 2)
+    assert s.anteil_sichtfeld < 0.2
+
+
+def test_schlitz_verengt_das_sichtfeld_in_der_hoehe(kammer, heute):
+    schlitz = schlitz_auslegen(kammer, OMEGA, Q_(4.0, "mm"), D_STRAHL, D_PINHOLE_TCS3448)
+    kreis = sichtfeld_gegenwand(kammer, heute, D_PINHOLE_TCS3448)
+    s = sichtfeld_gegenwand(kammer, schlitz, D_PINHOLE_TCS3448)
+    assert s.z_halb < kreis.z_halb
+    assert s.z_halb < s.y_halb
+    # Die Bohrung fuellt das schmalere Sichtfeld besser, wird dafuer aber
+    # nicht mehr ganz gesehen.
+    assert s.anteil_sichtfeld > kreis.anteil_sichtfeld
+    assert 0.0 < s.anteil_bohrung <= 1.0
+
+
+def test_weite_bohrung_fuellt_das_sichtfeld(kammer, heute):
+    weit = kammer._replace(
+        ports=dict(kammer.ports, B=kammer.ports["B"]._replace(bohrung_d=Q_(60.0, "mm")))
+    )
+    for blende in (
+        heute,
+        schlitz_auslegen(weit, OMEGA, Q_(4.0, "mm"), D_STRAHL, D_PINHOLE_TCS3448),
+    ):
+        s = sichtfeld_gegenwand(weit, blende, D_PINHOLE_TCS3448)
+        assert s.anteil_sichtfeld == pytest.approx(1.0, abs=1e-3)
+        assert not s.bohrung_ganz_sichtbar
