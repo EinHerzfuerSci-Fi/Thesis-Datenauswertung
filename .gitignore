@@ -314,6 +314,8 @@ cython_debug/
 *.3dm
 *.max
 *.raw
+*.pdf
+*.tex
 
 ### Ruff
 .ruff_cache/
